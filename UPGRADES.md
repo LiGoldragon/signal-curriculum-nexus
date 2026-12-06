@@ -13,3 +13,93 @@ changes.
 
 Curriculum's own file formats, its module declarations, roles and workspace
 projection, stay in Curriculum and import these types.
+
+## 0.2.0 typed identity wire break
+
+Module identities now cross the wire as `{ Spirit subject Single.0 }` or
+`{ Spirit subject Span.{ 0 1 } }`, with typed registry kinds and versions.
+The 0.1.0 archive frames are historical. The 0.2.0 reader and writer use matched contract versions; rkyv enum layout provides no reliable guarantee that a reader rejects every frame from an older contract.
+
+## 0.3.0 notion modules
+
+ModuleKind appends Notion after Raw. Existing kind positions stay unchanged; peers must use this matched contract to exchange the new kind. Notion retains its own identity and source path and is composed with knowledge-side modules.
+
+## 0.6.0 explicit module versions
+
+This contract starts from the typed revision containing both Notion and State
+(`0712f352`). An explicit module version travels as `Triple.{ 2 3 5 }`.
+`Single.2` and `Span.{ 2 3 }` keep their Datom spelling and meaning.
+Module number validation and binding belong to the consumer.
+
+An archived `Versions` now holds a larger payload. Match the exact Signal
+revision on both peers; an archive from another cohort may be refused or may
+decode as a different value. Old textual forms do not imply cross-cohort
+rkyv compatibility.
+
+## 0.7.0 module references
+
+Module-bearing requests now take `ModuleReference`, including the system and
+user module vectors in ComposeStartup. `Single.2` in a request selects the
+newest concrete version under 2 and includes the original containing spans.
+`Pair.{ 2 3 }` selects the newest concrete version under 2.3, without spans.
+`Triple.{ 2 3 5 }` selects exactly 2.3.5, without spans. Explicit legacy
+`Span` requests are unchanged.
+
+Results and declarations continue to use `ModuleIdentity`. They do not admit
+`Pair`. `Single.2` in a result names the actual legacy declaration, 2.0.0.
+Even an older request that decodes with identical bytes may select a different
+module in the new cohort; use the same exact contract on both peers.
+
+## 0.8.0 no-span contract
+
+The concrete identity contains `Number.{ Version Subversion Revision }` (three
+integers). `Single.V` and `Pair.{ V S }` request the newest point within their
+numeric prefix; `Exact.{ V S R }` requests just that point. `Span`, `All` and the
+former `Triple` request are not accepted. Reply identities contain the three
+numbers directly; they never contain a reference selector.
+
+This is a new binary cohort. Do not send previous archives to its socket or
+rely on byte validation to distinguish cohorts. There is no negotiation and
+the wire does not read or migrate any stored Flow history.
+
+## 0.9.0 Markdown composition
+
+Startup and role-context modules carry the exact UTF-8 byte length and
+SHA-256 of their Markdown segment. The segment begins with its authored
+module name as an H1, optionally has an H2 for the verified description,
+then a blank line and the target-rendered body. The list opening and
+inter-module separators are outside the segment. The role description is
+still separate and is identified as such in its provenance. The existing
+source, body and rendered interior digests keep their meanings.
+
+Run only a matched producer and consumer on a separate endpoint; archive
+validation is not version negotiation. This does not read or migrate Flow
+history and does not change module selection.
+
+## 0.11.0 three-number module titles
+
+A module segment's H1 title holds its three numbers, `# { Vision example 2.3.5 }`,
+whichever spelling its source basename has: a legacy `2.md` is titled
+`# { Vision example 2.0.0 }`, and no `Number.{ … }` wrapper appears in a title.
+The module ID, the H2 description, the separators and the body are unchanged.
+Every segment's bytes, and so its length and digest, change with its title:
+run only a matched producer and consumer.
+
+## 0.12.0 matched startup on the ordinary wire
+
+`Input` gains `ComposeMatchedStartup(MatchedStartupSelection)` at position 6,
+after `ComposeRole`, and `Output` gains its answer,
+`MatchedStartupComposed(MatchedStartupComposition)`, at position 6. `Rejected`
+stays the refusal any input may be answered with, past the last input, and so
+moves from position 6 to position 7. The typed selectors, parts, digests and
+provenance are unchanged; the CST1 types are unchanged.
+
+The ordinary frame carries no greeting and no version: a peer of another
+cohort is not told apart. Inputs 0 to 5 archive as before, but an older reader
+fails validation on input 6, and a `Rejected` from either side is read by a
+peer of the other cohort as an invalid tag or as a different value. Run only a
+matched producer and consumer. `Answering` gains `compose_matched_startup`, so
+every Nexus implementing it must add that capability to build.
+
+The CST1 offer is the SHA-256 of `ethos/signal.ethos`, and so changes with this
+contract.

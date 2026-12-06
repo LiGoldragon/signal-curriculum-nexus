@@ -4,3 +4,7 @@
 
 pub mod generated;
 pub use generated::signal::*;
+
+pub mod markdown;
+
+pub mod matched;

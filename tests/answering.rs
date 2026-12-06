@@ -2,25 +2,60 @@
 //! yields the output at the input's position or a refusal, any Output.
 
 use signal_curriculum_nexus::{
-    Answerable, Answering, Input, ModuleIdentity, Output, ResolvedModule, RoleComposition,
-    RoleName, RoleSelection, StartupComposition, StartupSelection, Surface,
+    Answerable, Answering, CallerMetaflow, DeclaredSelector, Input, MatchedStartupComposition,
+    MatchedStartupSelection, ModuleIdentity, ModuleKind, ModuleReference, ModuleSelector,
+    ModuleSubject, Number, Output, ReferenceVersion, ResolvedModule, Revision, RoleComposition,
+    RoleName, RoleSelection, StartupComposition, StartupPlacement, StartupSelection, Subversion,
+    Surface, Target, Version,
 };
 
-/// Answers every module identity back, and refuses everything else with the
-/// capability's name.
+/// Answers a major-prefix request with a concrete declaration.
 struct Echo;
 
+fn identity() -> ModuleIdentity {
+    ModuleIdentity {
+        module_kind: ModuleKind::Spirit,
+        module_subject: ModuleSubject("core".into()),
+        number: Number {
+            version: Version(0),
+            subversion: Subversion(0),
+            revision: Revision(0),
+        },
+    }
+}
+
+fn reference() -> ModuleReference {
+    ModuleReference {
+        module_kind: ModuleKind::Spirit,
+        module_subject: ModuleSubject("core".into()),
+        reference_version: ReferenceVersion::Single(Version(0)),
+    }
+}
+
 impl Answering for Echo {
+    fn modules(&self) -> Result<Vec<signal_curriculum_nexus::Module>, Output> {
+        Ok(vec![signal_curriculum_nexus::Module {
+            module_identity: identity(),
+            module_file: signal_curriculum_nexus::ModuleFile("/belief/spirit/core/0.md".into()),
+        }])
+    }
+    fn modules_verbose(&self) -> Result<Vec<signal_curriculum_nexus::ModuleDescription>, Output> {
+        Ok(vec![signal_curriculum_nexus::ModuleDescription {
+            module: self.modules()?.pop().unwrap(),
+            description_text: signal_curriculum_nexus::DescriptionText("Core module".into()),
+        }])
+    }
     fn resolve_skills(
         &self,
-        module_identity_vector: &Vec<ModuleIdentity>,
+        module_reference_vector: &Vec<ModuleReference>,
     ) -> Result<Vec<ModuleIdentity>, Output> {
-        Ok(module_identity_vector.clone())
+        assert_eq!(module_reference_vector, &[reference()]);
+        Ok(vec![identity()])
     }
 
     fn resolve_sources(
         &self,
-        _module_identity_vector: &Vec<ModuleIdentity>,
+        _module_reference_vector: &Vec<ModuleReference>,
     ) -> Result<Vec<ResolvedModule>, Output> {
         Ok(Vec::new())
     }
@@ -35,18 +70,36 @@ impl Answering for Echo {
     fn compose_role(&self, role_selection: &RoleSelection) -> Result<RoleComposition, Output> {
         Err(Output::Rejected(role_selection.role_name.0.clone()))
     }
+
+    fn compose_matched_startup(
+        &self,
+        matched_startup_selection: &MatchedStartupSelection,
+    ) -> Result<MatchedStartupComposition, Output> {
+        Err(Output::Rejected(
+            matched_startup_selection.declared_selector_vector[0]
+                .module_selector
+                .0
+                .clone(),
+        ))
+    }
 }
 
 #[test]
 fn each_input_is_answered_by_its_own_capability() {
-    let identities = vec![ModuleIdentity("spirit:core:0".into())];
+    let references = vec![reference()];
     assert_eq!(
-        Input::ResolveSkills(identities.clone()).answer(&Echo),
-        Output::SkillsResolved(identities.clone())
+        Input::ResolveSkills(references.clone()).answer(&Echo),
+        Output::SkillsResolved(vec![identity()])
     );
     assert_eq!(
-        Input::ResolveSources(identities).answer(&Echo),
+        Input::ResolveSources(references).answer(&Echo),
         Output::SourcesResolved(Vec::new())
+    );
+    let listed = Echo.modules().unwrap();
+    assert_eq!(Input::Modules.answer(&Echo), Output::Modules(listed));
+    assert_eq!(
+        Input::ModulesVerbose.answer(&Echo),
+        Output::ModulesVerbose(Echo.modules_verbose().unwrap())
     );
 }
 
@@ -59,5 +112,26 @@ fn a_refusal_is_answered_whole() {
         })
         .answer(&Echo),
         Output::Rejected("read-trivial".into())
+    );
+}
+
+#[test]
+fn a_matched_startup_lands_on_its_own_capability_on_the_ordinary_wire() {
+    assert_eq!(
+        Input::ComposeMatchedStartup(MatchedStartupSelection {
+            caller_metaflow: CallerMetaflow {
+                first_string: "Mind".into(),
+                second_string: "curriculum".into(),
+                third_string: "Opus".into(),
+            },
+            target: Target::Claude,
+            declared_selector_vector: vec![DeclaredSelector {
+                module_selector: ModuleSelector("spirit:core:0".into()),
+                startup_placement: StartupPlacement::System,
+            }],
+            flow_id_vector: Vec::new(),
+        })
+        .answer(&Echo),
+        Output::Rejected("spirit:core:0".into())
     );
 }

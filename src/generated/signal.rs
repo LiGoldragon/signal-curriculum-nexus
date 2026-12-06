@@ -5,9 +5,89 @@
     clippy::type_complexity
 )]
 #[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum ModuleKind {
+    Spirit,
+    Intent,
+    Vision,
+    Knowledge,
+    Inquiry,
+    Compensation,
+    Role,
+    Raw,
+    Notion,
+    State,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct Version(pub i64);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct Subversion(pub i64);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct Revision(pub i64);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct Number {
+    pub version: Version,
+    pub subversion: Subversion,
+    pub revision: Revision,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct ModuleIdentity {
+    pub module_kind: ModuleKind,
+    pub module_subject: ModuleSubject,
+    pub number: Number,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct ModuleReference {
+    pub module_kind: ModuleKind,
+    pub module_subject: ModuleSubject,
+    pub reference_version: ReferenceVersion,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum ReferenceVersion {
+    Single(Version),
+    Pair(SubversionPrefix),
+    Exact(Number),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct SubversionPrefix {
+    pub version: Version,
+    pub subversion: Subversion,
+}
+#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct ModuleIdentity(pub String);
+pub struct ModuleFile(pub String);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct Module {
+    pub module_identity: ModuleIdentity,
+    pub module_file: ModuleFile,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct ModuleDescription {
+    pub module: Module,
+    pub description_text: DescriptionText,
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -24,10 +104,6 @@ pub struct SourceRoot(pub String);
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub struct SourceRelativePath(pub String);
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct ModuleType(pub String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -48,6 +124,33 @@ pub struct BodySha256(pub String);
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub struct RenderedSha256(pub String);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct RenderedDescription(pub String);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct SegmentByteLength(pub i64);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct SegmentSha256(pub String);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct MarkdownSegment {
+    pub rendered_description_option: std::option::Option<RenderedDescription>,
+    pub segment_byte_length: SegmentByteLength,
+    pub segment_sha256: SegmentSha256,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum ContextRendering {
+    SeparateDescription,
+    Markdown(MarkdownSegment),
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -75,11 +178,11 @@ pub enum StartupPlacement {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct SystemModules(pub std::vec::Vec<ModuleIdentity>);
+pub struct SystemModules(pub std::vec::Vec<ModuleReference>);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct UserModules(pub std::vec::Vec<ModuleIdentity>);
+pub struct UserModules(pub std::vec::Vec<ModuleReference>);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -131,6 +234,7 @@ pub struct ContextProvenance {
     pub rendered_sha256: RenderedSha256,
     pub startup_placement: StartupPlacement,
     pub integer: i64,
+    pub context_rendering: ContextRendering,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -153,8 +257,6 @@ pub struct ResolvedModule {
     pub source_revision: SourceRevision,
     pub source_root: SourceRoot,
     pub source_relative_path: SourceRelativePath,
-    pub module_type: ModuleType,
-    pub module_subject: ModuleSubject,
     pub declared_placement: DeclaredPlacement,
     pub source_sha256: SourceSha256,
     pub body_sha256: BodySha256,
@@ -248,34 +350,171 @@ pub struct RoleComposition {
     pub context_payload_sha256: ContextPayloadSha256,
 }
 #[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct ModuleSelector(pub String);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct DeclaredSelector {
+    pub module_selector: ModuleSelector,
+    pub startup_placement: StartupPlacement,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct MatchedStartupSelection {
+    pub caller_metaflow: CallerMetaflow,
+    pub target: Target,
+    pub declared_selector_vector: std::vec::Vec<DeclaredSelector>,
+    pub flow_id_vector: std::vec::Vec<FlowId>,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct SelectorOrdinal(pub i64);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct PlacementOrdinal(pub i64);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct CompositionOrdinal(pub i64);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct SelectorMapping {
+    pub selector_ordinal: SelectorOrdinal,
+    pub startup_placement: StartupPlacement,
+    pub placement_ordinal: PlacementOrdinal,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct NativePartText(pub String);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct NativePartSha256(pub String);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct NativePart {
+    pub native_part_text: NativePartText,
+    pub native_part_sha256: NativePartSha256,
+    pub composition_ordinal: CompositionOrdinal,
+    pub context_provenance: ContextProvenance,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct SystemParts(pub std::vec::Vec<NativePart>);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct UserParts(pub std::vec::Vec<NativePart>);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct MatchedStartupComposition {
+    pub matched_startup_selection: MatchedStartupSelection,
+    pub system_parts: SystemParts,
+    pub user_parts: UserParts,
+    pub selector_mapping_vector: std::vec::Vec<SelectorMapping>,
+    pub records_text: RecordsText,
+    pub system_payload_sha256: SystemPayloadSha256,
+    pub user_payload_sha256: UserPayloadSha256,
+    pub records_payload_sha256: RecordsPayloadSha256,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum StartupRefusal {
+    InvalidSelection(String),
+    Unheld(ModuleSelector),
+    RecordMissing(String),
+    RegistryUnavailable(String),
+    SourceIntegrity(String),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum SelectorRefusal {
+    RegistryUnavailable(String),
+    SourceIntegrity(String),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum SelectorStanding {
+    Held(ModuleIdentity),
+    Unheld,
+    InvalidSelector,
+    Refused(SelectorRefusal),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct SelectorResolution {
+    pub module_selector: ModuleSelector,
+    pub selector_standing: SelectorStanding,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum MatchedInput {
+    ComposeStartup(MatchedStartupSelection),
+    ResolveSelector(ModuleSelector),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum MatchedOutput {
+    StartupComposed(MatchedStartupComposition),
+    StartupRefused(StartupRefusal),
+    SelectorResolved(SelectorResolution),
+    InvalidRequest,
+}
+#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub enum Input {
-    ResolveSkills(std::vec::Vec<ModuleIdentity>),
-    ResolveSources(std::vec::Vec<ModuleIdentity>),
+    Modules,
+    ModulesVerbose,
+    ResolveSkills(std::vec::Vec<ModuleReference>),
+    ResolveSources(std::vec::Vec<ModuleReference>),
     ComposeStartup(StartupSelection),
     ComposeRole(RoleSelection),
+    ComposeMatchedStartup(MatchedStartupSelection),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub enum Output {
+    Modules(std::vec::Vec<Module>),
+    ModulesVerbose(std::vec::Vec<ModuleDescription>),
     SkillsResolved(std::vec::Vec<ModuleIdentity>),
     SourcesResolved(std::vec::Vec<ResolvedModule>),
     StartupComposed(StartupComposition),
     RoleComposed(RoleComposition),
+    MatchedStartupComposed(MatchedStartupComposition),
     Rejected(String),
 }
 #[rustfmt::skip]
 #[allow(clippy::result_large_err, clippy::ptr_arg, clippy::borrowed_box)]
 pub trait Answering {
+    fn modules(&self) -> std::result::Result<std::vec::Vec<Module>, Output>;
+    fn modules_verbose(
+        &self,
+    ) -> std::result::Result<std::vec::Vec<ModuleDescription>, Output>;
     fn resolve_skills(
         &self,
-        module_identity_vector: &std::vec::Vec<ModuleIdentity>,
+        module_reference_vector: &std::vec::Vec<ModuleReference>,
     ) -> std::result::Result<std::vec::Vec<ModuleIdentity>, Output>;
     fn resolve_sources(
         &self,
-        module_identity_vector: &std::vec::Vec<ModuleIdentity>,
+        module_reference_vector: &std::vec::Vec<ModuleReference>,
     ) -> std::result::Result<std::vec::Vec<ResolvedModule>, Output>;
     fn compose_startup(
         &self,
@@ -285,6 +524,10 @@ pub trait Answering {
         &self,
         role_selection: &RoleSelection,
     ) -> std::result::Result<RoleComposition, Output>;
+    fn compose_matched_startup(
+        &self,
+        matched_startup_selection: &MatchedStartupSelection,
+    ) -> std::result::Result<MatchedStartupComposition, Output>;
 }
 #[rustfmt::skip]
 pub trait Answerable {
@@ -294,6 +537,14 @@ pub trait Answerable {
 impl Answerable for Input {
     fn answer<Nexus: Answering>(&self, nexus: &Nexus) -> Output {
         match self {
+            Input::Modules => {
+                nexus.modules().map_or_else(|refusal| refusal, Output::Modules)
+            }
+            Input::ModulesVerbose => {
+                nexus
+                    .modules_verbose()
+                    .map_or_else(|refusal| refusal, Output::ModulesVerbose)
+            }
             Input::ResolveSkills(carried) => {
                 nexus
                     .resolve_skills(carried)
@@ -313,6 +564,11 @@ impl Answerable for Input {
                 nexus
                     .compose_role(carried)
                     .map_or_else(|refusal| refusal, Output::RoleComposed)
+            }
+            Input::ComposeMatchedStartup(carried) => {
+                nexus
+                    .compose_matched_startup(carried)
+                    .map_or_else(|refusal| refusal, Output::MatchedStartupComposed)
             }
         }
     }

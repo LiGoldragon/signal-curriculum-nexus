@@ -2,8 +2,9 @@
 ; curriculum-deploy speak it: one big-endian u32 length-prefixed rkyv Input
 ; frame on a connection to Curriculum's socket, one Output frame back.
 ;
-; An input names modules by identity alone, kind:subject:version; Curriculum
-; reads their text from the three belief repositories it is configured with.
+; A request selects modules by reference; a result names the declared module.
+; Single and Pair select the newest module under a version prefix; Exact
+; selects one concrete Number. Every result names a concrete Number.
 ; The n-th output answers the n-th input. Rejected, past the last input, is
 ; the refusal any input may be answered with, carrying Curriculum's reason.
 ;
@@ -12,34 +13,58 @@
 ; the same modules with their source and text. ComposeStartup composes a
 ; flow's system and user text from the module identities it names, and the
 ; raw records of the flows it remembers. ComposeRole composes a declared
-; role's description and context for its surface.
+; role's description and context for its surface. ComposeMatchedStartup
+; composes the same startup as typed parts: each module's rendered text with
+; its digest, ordinal and provenance, the prelude inside the first part, and
+; each declared selector mapped to its part; it travels on this same frame.
 Signal
 []
-[ ResolveSkills.Vector<ModuleIdentity>
-  ResolveSources.Vector<ModuleIdentity>
+[ Modules
+  ModulesVerbose
+  ResolveSkills.Vector<ModuleReference>
+  ResolveSources.Vector<ModuleReference>
   ComposeStartup.StartupSelection
-  ComposeRole.RoleSelection ]
-[ SkillsResolved.Vector<ModuleIdentity>
+  ComposeRole.RoleSelection
+  ComposeMatchedStartup.MatchedStartupSelection ]
+[ Modules.Vector<Module>
+  ModulesVerbose.Vector<ModuleDescription>
+  SkillsResolved.Vector<ModuleIdentity>
   SourcesResolved.Vector<ResolvedModule>
   StartupComposed.StartupComposition
   RoleComposed.RoleComposition
+  MatchedStartupComposed.MatchedStartupComposition
   Rejected.String ]
-[ ModuleIdentity.String
+[ ModuleKind.[ Spirit Intent Vision Knowledge Inquiry Compensation Role Raw Notion State ]
+  Version.Integer
+  Subversion.Integer
+  Revision.Integer
+  Number.{ Version Subversion Revision }
+  ModuleIdentity.{ ModuleKind ModuleSubject Number }
+  ModuleReference.{ ModuleKind ModuleSubject ReferenceVersion }
+  ReferenceVersion.[ Single.Version Pair.SubversionPrefix Exact.Number ]
+  SubversionPrefix.{ Version Subversion }
+  ModuleFile.String
+  Module.{ ModuleIdentity ModuleFile }
+  ModuleDescription.{ Module DescriptionText }
   RepositoryName.String
   SourceRevision.String
   SourceRoot.String
   SourceRelativePath.String
-  ModuleType.String
   ModuleSubject.String
   DeclaredPlacement.String
   SourceSha256.String
   BodySha256.String
   RenderedSha256.String
+  RenderedDescription.String
+  SegmentByteLength.Integer
+  SegmentSha256.String
+  MarkdownSegment.{ Option<RenderedDescription> SegmentByteLength SegmentSha256 }
+  ContextRendering.[ SeparateDescription Markdown.MarkdownSegment ]
   Target.[ Claude Codex Pi OpenCode ]
   CallerMetaflow.{ String String String }
   StartupPlacement.[ System User ]
-  SystemModules.Vector<ModuleIdentity>
-  UserModules.Vector<ModuleIdentity>
+  SystemModules.Vector<ModuleReference>
+  UserModules.Vector<ModuleReference>
   FlowId.String
   SystemText.String
   UserText.String
@@ -48,9 +73,9 @@ Signal
   UserPayloadSha256.String
   RecordsPayloadSha256.String
   StartupSelection.{ CallerMetaflow Target SystemModules UserModules Vector<FlowId> }
-  ContextProvenance.{ ModuleIdentity RepositoryName SourceRevision SourceRelativePath SourceSha256 BodySha256 RenderedSha256 StartupPlacement Integer }
+  ContextProvenance.{ ModuleIdentity RepositoryName SourceRevision SourceRelativePath SourceSha256 BodySha256 RenderedSha256 StartupPlacement Integer ContextRendering }
   StartupComposition.{ SystemText UserText RecordsText SystemPayloadSha256 UserPayloadSha256 RecordsPayloadSha256 Vector<ContextProvenance> }
-  ResolvedModule.{ ModuleIdentity RepositoryName SourceRevision SourceRoot SourceRelativePath ModuleType ModuleSubject DeclaredPlacement SourceSha256 BodySha256 String Vector<String> }
+  ResolvedModule.{ ModuleIdentity RepositoryName SourceRevision SourceRoot SourceRelativePath DeclaredPlacement SourceSha256 BodySha256 String Vector<String> }
   RoleName.String
   ModelId.String
   DescriptionText.String
@@ -63,4 +88,26 @@ Signal
   RoleTools.[ Inherit Explicit.Vector<String> ]
   RoleCallers.[ Any Only.Vector<CallerMetaflow> ]
   RoleSelection.{ RoleName Surface }
-  RoleComposition.{ RoleName Surface ModelId Effort Permission DescriptionText ContextText RoleTools RoleCallers Vector<ContextProvenance> DescriptionPayloadSha256 ContextPayloadSha256 } ]
+  RoleComposition.{ RoleName Surface ModelId Effort Permission DescriptionText ContextText RoleTools RoleCallers Vector<ContextProvenance> DescriptionPayloadSha256 ContextPayloadSha256 }
+  ModuleSelector.String
+  DeclaredSelector.{ ModuleSelector StartupPlacement }
+  MatchedStartupSelection.{ CallerMetaflow Target Vector<DeclaredSelector> Vector<FlowId> }
+  SelectorOrdinal.Integer
+  PlacementOrdinal.Integer
+  CompositionOrdinal.Integer
+  SelectorMapping.{ SelectorOrdinal StartupPlacement PlacementOrdinal }
+  NativePartText.String
+  NativePartSha256.String
+  NativePart.{ NativePartText NativePartSha256 CompositionOrdinal ContextProvenance }
+  SystemParts.Vector<NativePart>
+  UserParts.Vector<NativePart>
+  MatchedStartupComposition.{ MatchedStartupSelection SystemParts UserParts Vector<SelectorMapping> RecordsText SystemPayloadSha256 UserPayloadSha256 RecordsPayloadSha256 }
+  StartupRefusal.[ InvalidSelection.String Unheld.ModuleSelector RecordMissing.String RegistryUnavailable.String SourceIntegrity.String ]
+  SelectorRefusal.[ RegistryUnavailable.String SourceIntegrity.String ]
+  SelectorStanding.[ Held.ModuleIdentity Unheld InvalidSelector Refused.SelectorRefusal ]
+  SelectorResolution.{ ModuleSelector SelectorStanding }
+  MatchedInput.[ ComposeStartup.MatchedStartupSelection ResolveSelector.ModuleSelector ]
+  MatchedOutput.[ StartupComposed.MatchedStartupComposition StartupRefused.StartupRefusal SelectorResolved.SelectorResolution InvalidRequest ] ]
+
+; CST1 types are siblings of the existing bare-archive Input and Output.
+; They are used only after the exact contract greeting on the matched socket.
