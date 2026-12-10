@@ -1,5 +1,16 @@
 # Upgrades
 
+## 0.12.5 a module's own headings stand under its opening
+
+`markdown::ModuleBody` and its `Nested` trait push a module's own
+headings down together, so that the shallowest stands at level three, under
+the module's title at level one and its description at level two, as
+vision:curriculum:0 inserts a module in a prompt; fenced code is left as
+written. The opening now parts the title from the description with a blank
+line, as that module's example does. The wire, the archive and the offer are
+unchanged from 0.12.4; a producer that frames a segment with these takes a
+new segment hash, which its provenance already carries.
+
 ## 0.12.4 the offer fences the current contract
 
 `ethos/cst1.offer` fenced the contract of 0.12.0 and 0.12.1: 0.12.2 and 0.12.3 changed

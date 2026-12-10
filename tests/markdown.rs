@@ -1,7 +1,7 @@
 use signal_curriculum_nexus::{
     ModuleIdentity, ModuleKind, ModuleSubject, Number, RenderedDescription, Revision,
     SourceRelativePath, Subversion, Version,
-    markdown::{AuthoredModuleName, prelude},
+    markdown::{AuthoredModuleName, ModuleBody, Nested, prelude},
 };
 
 fn identity(subversion: i64) -> ModuleIdentity {
@@ -82,11 +82,53 @@ fn the_prelude_and_heading_preserve_exact_framing() {
     let rendered = RenderedDescription(description.into());
     assert_eq!(
         name.opening(Some(&rendered)).unwrap(),
-        "# { Vision example 2.0.0 }\n## First second third fourth\n\n"
+        "# { Vision example 2.0.0 }\n\n## First second third fourth\n\n"
     );
     assert_eq!(rendered.0, description);
     assert!(
         name.opening(Some(&RenderedDescription(" \t\n".into())))
             .is_none()
+    );
+}
+
+#[test]
+fn a_module_s_own_headings_stand_at_level_three_or_deeper() {
+    let body = "Opening line.\n\n# Top\n\nText.\n\n## Under\n\n```sh\n# a shell comment\n```\n\n   ### Indented\n#not a heading\n";
+    assert_eq!(
+        ModuleBody(body).nested(),
+        "Opening line.\n\n### Top\n\nText.\n\n#### Under\n\n```sh\n# a shell comment\n```\n\n   ##### Indented\n#not a heading\n"
+    );
+}
+
+#[test]
+fn a_module_whose_headings_already_stand_deep_enough_is_unchanged() {
+    let body = "### Already\n\n#### Deeper\n";
+    assert_eq!(ModuleBody(body).nested(), body);
+    let plain = "No heading at all.\n";
+    assert_eq!(ModuleBody(plain).nested(), plain);
+}
+
+#[test]
+fn headings_are_pushed_down_together_and_never_past_level_six() {
+    assert_eq!(
+        ModuleBody("## Two\n##### Five\n###### Six\n").nested(),
+        "### Two\n###### Five\n###### Six\n"
+    );
+}
+
+#[test]
+fn fenced_code_is_left_as_written_until_its_own_fence_closes_it() {
+    let body = "````markdown\n# inside\n```\n# still inside\n````\n# Outside\n~~~\n# tilde inside\n~~~\n";
+    assert_eq!(
+        ModuleBody(body).nested(),
+        "````markdown\n# inside\n```\n# still inside\n````\n### Outside\n~~~\n# tilde inside\n~~~\n"
+    );
+}
+
+#[test]
+fn line_endings_and_closed_headings_are_kept() {
+    assert_eq!(
+        ModuleBody("# Title #\r\nText\r\n#\n").nested(),
+        "### Title #\r\nText\r\n###\n"
     );
 }

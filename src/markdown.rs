@@ -81,7 +81,8 @@ impl<'a> AuthoredModuleName<'a> {
 
     /// The exact prefix of this module's segment, including its blank line.
     /// The title holds the module's three numbers whichever spelling its
-    /// source basename has: a legacy `2.md` is titled `2.0.0`.
+    /// source basename has: a legacy `2.md` is titled `2.0.0`. A blank line
+    /// parts the title from the description beneath it.
     pub fn opening(&self, description: Option<&RenderedDescription>) -> Option<String> {
         let mut opening = format!(
             "# {{ {} {} {}.{}.{} }}",
@@ -92,11 +93,138 @@ impl<'a> AuthoredModuleName<'a> {
             self.number.revision.0
         );
         if let Some(description) = description {
-            opening.push_str("\n## ");
+            opening.push_str(SEGMENT_SEPARATOR);
+            opening.push_str("## ");
             opening.push_str(&description.heading()?);
         }
         opening.push_str(SEGMENT_SEPARATOR);
         Some(opening)
+    }
+}
+
+/// The level of a module's own shallowest heading in a prompt: level one is
+/// the module's title and level two its description.
+const OWN_HEADING_LEVEL: usize = 3;
+/// The deepest heading Markdown has.
+const DEEPEST_HEADING_LEVEL: usize = 6;
+
+/// A module's rendered text, as its source wrote it, before its opening.
+pub struct ModuleBody<'a>(pub &'a str);
+
+/// Text placed under a module's opening.
+pub trait Nested {
+    /// The text with the module's own headings pushed down together, so
+    /// that its shallowest stands at level three; a heading already there
+    /// or deeper, and every line of fenced code, are left as written.
+    fn nested(&self) -> String;
+}
+
+impl Nested for ModuleBody<'_> {
+    fn nested(&self) -> String {
+        let mut fence: Option<Fence> = None;
+        let mut lines = Vec::new();
+        for line in self.0.split_inclusive('\n') {
+            let content = line.trim_start_matches(' ');
+            let indent = &line[..line.len() - content.len()];
+            let read = if indent.len() > 3 {
+                BodyLine::Other(line)
+            } else if let Some(open) = fence {
+                if open.closes(content) {
+                    fence = None;
+                }
+                BodyLine::Other(line)
+            } else if let Some(opened) = Fence::opening(content) {
+                fence = Some(opened);
+                BodyLine::Other(line)
+            } else {
+                BodyLine::read(line, indent.len())
+            };
+            lines.push(read);
+        }
+        let shallowest = lines.iter().filter_map(BodyLine::level).min();
+        let deeper = shallowest.map_or(0, |level| OWN_HEADING_LEVEL.saturating_sub(level));
+        lines
+            .into_iter()
+            .map(|line| line.pushed(deeper))
+            .collect()
+    }
+}
+
+/// An open fence of code: its character and how many of it opened it.
+#[derive(Clone, Copy)]
+struct Fence {
+    character: u8,
+    length: usize,
+}
+
+impl Fence {
+    fn opening(content: &str) -> Option<Self> {
+        let character = *content.as_bytes().first()?;
+        if !matches!(character, b'`' | b'~') {
+            return None;
+        }
+        let length = content.bytes().take_while(|byte| *byte == character).count();
+        let information = &content[length..];
+        (length >= 3 && !(character == b'`' && information.contains('`')))
+            .then_some(Self { character, length })
+    }
+
+    fn closes(&self, content: &str) -> bool {
+        let length = content
+            .bytes()
+            .take_while(|byte| *byte == self.character)
+            .count();
+        length >= self.length && content[length..].trim().is_empty()
+    }
+}
+
+/// One line of a module's text, read for its heading.
+enum BodyLine<'a> {
+    Heading {
+        indent: &'a str,
+        level: usize,
+        text: &'a str,
+    },
+    Other(&'a str),
+}
+
+impl<'a> BodyLine<'a> {
+    /// A line outside fenced code, its indent at most three spaces.
+    fn read(line: &'a str, indent: usize) -> Self {
+        let (indent, content) = line.split_at(indent);
+        let level = content.bytes().take_while(|byte| *byte == b'#').count();
+        let text = &content[level..];
+        let closed = text.is_empty() || text.starts_with([' ', '\t', '\r', '\n']);
+        if (1..=DEEPEST_HEADING_LEVEL).contains(&level) && closed {
+            Self::Heading {
+                indent,
+                level,
+                text,
+            }
+        } else {
+            Self::Other(line)
+        }
+    }
+
+    fn level(&self) -> Option<usize> {
+        match self {
+            Self::Heading { level, .. } => Some(*level),
+            Self::Other(_) => None,
+        }
+    }
+
+    fn pushed(self, deeper: usize) -> String {
+        match self {
+            Self::Heading {
+                indent,
+                level,
+                text,
+            } => format!(
+                "{indent}{}{text}",
+                "#".repeat((level + deeper).min(DEEPEST_HEADING_LEVEL))
+            ),
+            Self::Other(line) => line.to_owned(),
+        }
     }
 }
 
