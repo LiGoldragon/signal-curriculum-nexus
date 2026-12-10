@@ -143,10 +143,7 @@ impl Nested for ModuleBody<'_> {
         }
         let shallowest = lines.iter().filter_map(BodyLine::level).min();
         let deeper = shallowest.map_or(0, |level| OWN_HEADING_LEVEL.saturating_sub(level));
-        lines
-            .into_iter()
-            .map(|line| line.pushed(deeper))
-            .collect()
+        lines.into_iter().map(|line| line.pushed(deeper)).collect()
     }
 }
 
@@ -163,7 +160,10 @@ impl Fence {
         if !matches!(character, b'`' | b'~') {
             return None;
         }
-        let length = content.bytes().take_while(|byte| *byte == character).count();
+        let length = content
+            .bytes()
+            .take_while(|byte| *byte == character)
+            .count();
         let information = &content[length..];
         (length >= 3 && !(character == b'`' && information.contains('`')))
             .then_some(Self { character, length })

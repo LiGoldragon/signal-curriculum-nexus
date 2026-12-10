@@ -118,7 +118,8 @@ fn headings_are_pushed_down_together_and_never_past_level_six() {
 
 #[test]
 fn fenced_code_is_left_as_written_until_its_own_fence_closes_it() {
-    let body = "````markdown\n# inside\n```\n# still inside\n````\n# Outside\n~~~\n# tilde inside\n~~~\n";
+    let body =
+        "````markdown\n# inside\n```\n# still inside\n````\n# Outside\n~~~\n# tilde inside\n~~~\n";
     assert_eq!(
         ModuleBody(body).nested(),
         "````markdown\n# inside\n```\n# still inside\n````\n### Outside\n~~~\n# tilde inside\n~~~\n"

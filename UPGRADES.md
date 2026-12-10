@@ -1,5 +1,10 @@
 # Upgrades
 
+## 0.12.6 formatted
+
+0.12.5's nesting is formatted as rustfmt writes it, so the gate's `fmt` check
+passes. Nothing else changes.
+
 ## 0.12.5 a module's own headings stand under its opening
 
 `markdown::ModuleBody` and its `Nested` trait push a module's own
