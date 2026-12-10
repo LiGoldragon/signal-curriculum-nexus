@@ -1,5 +1,11 @@
 # Upgrades
 
+## 0.3.4 codec pins
+
+The optional datom-codec and protos dependencies move to the revisions
+Flow builds with, datom-codec 8c83c8e and protos 88d3cdb, as 0.3.1 on the
+0.3 branch already had. The archive is unchanged.
+
 ## 0.3.3 faculty callers
 
 Startup and role caller lists carry the faculty's two words, such as
