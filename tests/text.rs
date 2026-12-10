@@ -257,3 +257,24 @@ fn pair_is_a_reference_not_a_declaration_or_result() {
             .is_err()
     );
 }
+
+#[test]
+fn rationale_source_request_round_trips_text_and_signal() {
+    let input =
+        Potential::<Input>::from("ResolveSources.[ { Rationale representation Single.0 } ]")
+            .actualize(&mut budget())
+            .unwrap();
+    assert_eq!(
+        input,
+        Input::ResolveSources(vec![ModuleReference {
+            module_kind: ModuleKind::Rationale,
+            module_subject: ModuleSubject("representation".into()),
+            reference_version: ReferenceVersion::Single(Version(0)),
+        }])
+    );
+    let bytes = rkyv::to_bytes::<rkyv::rancor::Error>(&input).unwrap();
+    assert_eq!(
+        rkyv::from_bytes::<Input, rkyv::rancor::Error>(&bytes).unwrap(),
+        input
+    );
+}

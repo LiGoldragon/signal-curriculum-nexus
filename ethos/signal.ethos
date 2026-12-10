@@ -34,7 +34,7 @@ Signal
   RoleComposed.RoleComposition
   MatchedStartupComposed.MatchedStartupComposition
   Rejected.String ]
-[ ModuleKind.[ Spirit Intent Vision Knowledge Inquiry Compensation Role Raw Notion State ]
+[ ModuleKind.[ Spirit Intent Vision Knowledge Inquiry Compensation Role Raw Notion State Rationale ]
   Version.Integer
   Subversion.Integer
   Revision.Integer

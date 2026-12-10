@@ -60,6 +60,7 @@ impl<'a> AuthoredModuleName<'a> {
             ModuleKind::Raw => "Raw",
             ModuleKind::Notion => "Notion",
             ModuleKind::State => "State",
+            ModuleKind::Rationale => "Rationale",
         };
         Some(Self {
             kind,
