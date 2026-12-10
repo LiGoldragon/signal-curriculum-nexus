@@ -165,3 +165,24 @@ fn notion_identity_round_trips_text_and_signal() {
         other => panic!("unexpected {other:?}"),
     }
 }
+
+#[test]
+fn rationale_source_request_round_trips_text_and_signal() {
+    let input =
+        Potential::<Input>::from("ResolveSources.[ { Rationale representation Single.0 } ]")
+            .actualize(&mut budget())
+            .unwrap();
+    assert_eq!(
+        input,
+        Input::ResolveSources(vec![ModuleIdentity {
+            module_kind: ModuleKind::Rationale,
+            module_subject: ModuleSubject("representation".into()),
+            versions: Versions::Single(Version(0)),
+        }])
+    );
+    let bytes = rkyv::to_bytes::<rkyv::rancor::Error>(&input).unwrap();
+    assert_eq!(
+        rkyv::from_bytes::<Input, rkyv::rancor::Error>(&bytes).unwrap(),
+        input
+    );
+}

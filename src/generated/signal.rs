@@ -18,6 +18,7 @@ pub enum ModuleKind {
     Raw,
     Notion,
     State,
+    Rationale,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
