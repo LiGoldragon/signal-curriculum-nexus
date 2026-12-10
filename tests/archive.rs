@@ -2,7 +2,7 @@
 //! back whole.
 
 use signal_curriculum_nexus::{
-    BodySha256, CallerMetaflow, ContextPayloadSha256, ContextProvenance, ContextRendering,
+    BodySha256, CallerFaculty, ContextPayloadSha256, ContextProvenance, ContextRendering,
     ContextText, DeclaredPlacement, DeclaredSelector, DescriptionPayloadSha256, DescriptionText,
     Effort, FlowId, Input, MarkdownSegment, MatchedStartupSelection, ModelId, Module,
     ModuleDescription, ModuleFile, ModuleIdentity, ModuleKind, ModuleReference, ModuleSelector,
@@ -73,11 +73,10 @@ fn pair() -> ModuleReference {
     }
 }
 
-fn caller() -> CallerMetaflow {
-    CallerMetaflow {
-        first_string: "Mind".into(),
-        second_string: "curriculum".into(),
-        third_string: "Opus".into(),
+fn caller() -> CallerFaculty {
+    CallerFaculty {
+        faculty_role: signal_curriculum_nexus::FacultyRole("Code".into()),
+        faculty_domain: signal_curriculum_nexus::FacultyDomain("ContextModules".into()),
     }
 }
 
@@ -118,7 +117,7 @@ fn inputs() -> Vec<Input> {
             pair(),
         ]),
         Input::ComposeStartup(StartupSelection {
-            caller_metaflow: caller(),
+            caller_faculty: caller(),
             target: Target::Codex,
             system_modules: SystemModules(vec![reference(identity("spirit:core:0"))]),
             user_modules: UserModules(vec![
@@ -133,7 +132,7 @@ fn inputs() -> Vec<Input> {
             surface: Surface::PiAgent,
         }),
         Input::ComposeMatchedStartup(MatchedStartupSelection {
-            caller_metaflow: caller(),
+            caller_faculty: caller(),
             target: Target::Claude,
             declared_selector_vector: vec![DeclaredSelector {
                 module_selector: ModuleSelector("knowledge:psyche:0".into()),

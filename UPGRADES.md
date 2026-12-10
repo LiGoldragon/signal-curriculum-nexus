@@ -1,5 +1,11 @@
 # Upgrades
 
+## 0.12.3 faculty callers
+
+Startup and role caller lists carry the faculty's two words, such as
+`{ Design System }`, without the model. This changes the archived
+caller payload; switch Curriculum and its Flow client together.
+
 ## 0.1.0
 
 The contract moves out of the Curriculum crate, and out of Flow's copy of

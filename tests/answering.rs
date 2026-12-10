@@ -2,7 +2,7 @@
 //! yields the output at the input's position or a refusal, any Output.
 
 use signal_curriculum_nexus::{
-    Answerable, Answering, CallerMetaflow, DeclaredSelector, Input, MatchedStartupComposition,
+    Answerable, Answering, CallerFaculty, DeclaredSelector, Input, MatchedStartupComposition,
     MatchedStartupSelection, ModuleIdentity, ModuleKind, ModuleReference, ModuleSelector,
     ModuleSubject, Number, Output, ReferenceVersion, ResolvedModule, Revision, RoleComposition,
     RoleName, RoleSelection, StartupComposition, StartupPlacement, StartupSelection, Subversion,
@@ -119,10 +119,9 @@ fn a_refusal_is_answered_whole() {
 fn a_matched_startup_lands_on_its_own_capability_on_the_ordinary_wire() {
     assert_eq!(
         Input::ComposeMatchedStartup(MatchedStartupSelection {
-            caller_metaflow: CallerMetaflow {
-                first_string: "Mind".into(),
-                second_string: "curriculum".into(),
-                third_string: "Opus".into(),
+            caller_faculty: CallerFaculty {
+                faculty_role: signal_curriculum_nexus::FacultyRole("Code".into()),
+                faculty_domain: signal_curriculum_nexus::FacultyDomain("ContextModules".into()),
             },
             target: Target::Claude,
             declared_selector_vector: vec![DeclaredSelector {
