@@ -45,7 +45,10 @@ Signal
   BodySha256.String
   RenderedSha256.String
   Target.[ Claude Codex Pi OpenCode ]
-  CallerMetaflow.{ String String String }
+  ; Flow supplies the admitted faculty's role and domain words.
+  FacultyRole.String
+  FacultyDomain.String
+  CallerFaculty.{ FacultyRole FacultyDomain }
   StartupPlacement.[ System User ]
   SystemModules.Vector<ModuleIdentity>
   UserModules.Vector<ModuleIdentity>
@@ -56,7 +59,7 @@ Signal
   SystemPayloadSha256.String
   UserPayloadSha256.String
   RecordsPayloadSha256.String
-  StartupSelection.{ CallerMetaflow Target SystemModules UserModules Vector<FlowId> }
+  StartupSelection.{ CallerFaculty Target SystemModules UserModules Vector<FlowId> }
   ContextProvenance.{ ModuleIdentity RepositoryName SourceRevision SourceRelativePath SourceSha256 BodySha256 RenderedSha256 StartupPlacement Integer }
   StartupComposition.{ SystemText UserText RecordsText SystemPayloadSha256 UserPayloadSha256 RecordsPayloadSha256 Vector<ContextProvenance> }
   ResolvedModule.{ ModuleIdentity RepositoryName SourceRevision SourceRoot SourceRelativePath DeclaredPlacement SourceSha256 BodySha256 String Vector<String> }
@@ -70,6 +73,6 @@ Signal
   Effort.[ Low Medium High Xhigh ]
   Surface.[ ClaudeAgent CodexAgent PiAgent ]
   RoleTools.[ Inherit Explicit.Vector<String> ]
-  RoleCallers.[ Any Only.Vector<CallerMetaflow> ]
+  RoleCallers.[ Any Only.Vector<CallerFaculty> ]
   RoleSelection.{ RoleName Surface }
   RoleComposition.{ RoleName Surface ModelId Effort Permission DescriptionText ContextText RoleTools RoleCallers Vector<ContextProvenance> DescriptionPayloadSha256 ContextPayloadSha256 } ]

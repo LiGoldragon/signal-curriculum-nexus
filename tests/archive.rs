@@ -2,7 +2,7 @@
 //! back whole.
 
 use signal_curriculum_nexus::{
-    BodySha256, CallerMetaflow, ContextPayloadSha256, ContextProvenance, ContextText,
+    BodySha256, CallerFaculty, ContextPayloadSha256, ContextProvenance, ContextText,
     DeclaredPlacement, DescriptionPayloadSha256, DescriptionText, Effort, FlowId, Input, ModelId,
     Module, ModuleDescription, ModuleFile, ModuleIdentity, ModuleKind, ModuleSubject, Output,
     Permission, RecordsPayloadSha256, RecordsText, RenderedSha256, RepositoryName, ResolvedModule,
@@ -42,11 +42,10 @@ fn identity(text: &str) -> ModuleIdentity {
     }
 }
 
-fn caller() -> CallerMetaflow {
-    CallerMetaflow {
-        first_string: "Mind".into(),
-        second_string: "curriculum".into(),
-        third_string: "Opus".into(),
+fn caller() -> CallerFaculty {
+    CallerFaculty {
+        faculty_role: signal_curriculum_nexus::FacultyRole("Code".into()),
+        faculty_domain: signal_curriculum_nexus::FacultyDomain("ContextModules".into()),
     }
 }
 
@@ -76,7 +75,7 @@ fn inputs() -> Vec<Input> {
             identity("state:hosts:0"),
         ]),
         Input::ComposeStartup(StartupSelection {
-            caller_metaflow: caller(),
+            caller_faculty: caller(),
             target: Target::Codex,
             system_modules: SystemModules(vec![identity("spirit:core:0")]),
             user_modules: UserModules(vec![identity("knowledge:psyche:0")]),

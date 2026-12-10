@@ -118,12 +118,19 @@ pub enum Target {
     OpenCode,
 }
 #[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct FacultyRole(pub String);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct FacultyDomain(pub String);
+#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct CallerMetaflow {
-    pub first_string: String,
-    pub second_string: String,
-    pub third_string: String,
+pub struct CallerFaculty {
+    pub faculty_role: FacultyRole,
+    pub faculty_domain: FacultyDomain,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -172,7 +179,7 @@ pub struct RecordsPayloadSha256(pub String);
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub struct StartupSelection {
-    pub caller_metaflow: CallerMetaflow,
+    pub caller_faculty: CallerFaculty,
     pub target: Target,
     pub system_modules: SystemModules,
     pub user_modules: UserModules,
@@ -279,7 +286,7 @@ pub enum RoleTools {
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub enum RoleCallers {
     Any,
-    Only(std::vec::Vec<CallerMetaflow>),
+    Only(std::vec::Vec<CallerFaculty>),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
