@@ -1,6 +1,6 @@
 [package]
 name = "signal-curriculum-nexus"
-version = "0.12.3"
+version = "0.12.4"
 edition = "2024"
 rust-version = "1.89"
 license = "MIT OR Apache-2.0"
@@ -24,6 +24,9 @@ rkyv = { version = "0.8", default-features = false, features = ["std", "bytechec
 # stands in every graph that holds both.
 [build-dependencies]
 ethos-zero = { git = "https://github.com/LiGoldragon/ethos-zero", rev = "970459d" }
+
+[dev-dependencies]
+sha2 = "=0.10.9"
 
 [lints.rust]
 unsafe_code = "forbid"

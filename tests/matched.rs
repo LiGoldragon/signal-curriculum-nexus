@@ -1,6 +1,7 @@
+use sha2::{Digest, Sha256};
 use signal_curriculum_nexus::{
     MatchedInput, MatchedOutput, ModuleSelector, SelectorResolution, SelectorStanding,
-    matched::{FRAME_LIMIT, FrameLength, OFFER},
+    matched::{CONTRACT_SOURCE, FRAME_LIMIT, FrameLength, OFFER},
 };
 
 #[test]
@@ -30,4 +31,10 @@ fn matched_archive_echo_and_frame_boundaries() {
     for size in [0, FRAME_LIMIT as u32 + 1, u32::MAX] {
         assert!(FrameLength::try_from(size.to_be_bytes()).is_err());
     }
+}
+
+#[test]
+fn offer_fences_the_current_contract() {
+    assert_eq!(&OFFER[..8], b"\0\0\0\0CST1");
+    assert_eq!(&OFFER[8..], &Sha256::digest(CONTRACT_SOURCE)[..]);
 }

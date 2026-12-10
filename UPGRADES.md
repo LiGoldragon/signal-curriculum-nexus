@@ -1,5 +1,13 @@
 # Upgrades
 
+## 0.12.4 the offer fences the current contract
+
+`ethos/cst1.offer` fenced the contract of 0.12.0 and 0.12.1: 0.12.2 and 0.12.3 changed
+`ethos/signal.ethos` and left the offer's digest behind. The offer is now
+the SHA-256 of the current contract, and `tests/matched.rs` proves it, so
+a CST1 peer on 0.12.0 to 0.12.3 is refused by a 0.12.4 peer. The rkyv
+archive is unchanged from 0.12.3.
+
 ## 0.12.3 faculty callers
 
 Startup and role caller lists carry the faculty's two words, such as
