@@ -319,3 +319,51 @@ fn undeclared_roles_are_a_registry_refusal_in_text() {
     );
     assert_eq!(reply.datomize(vec![]).protosize().textualize(), text);
 }
+
+#[test]
+fn a_packet_its_table_cannot_place_is_refused_in_text() {
+    use signal_curriculum_nexus::{
+        ModelName, Refusal, RoleName, RoleSelection, Surface, Unheld_Data, Unrunnable_Data,
+        WorkRole,
+    };
+
+    let unrunnable = "Rejected.Unrunnable.{ { tester CodexAgent } Sonnet }";
+    let unheld = "Rejected.Unheld.{ { book ClaudeAgent } Publisher }";
+    let replies = [
+        (
+            unrunnable,
+            Output::Rejected(Refusal::Unrunnable(Unrunnable_Data {
+                role_selection: RoleSelection {
+                    role_name: RoleName("tester".into()),
+                    surface: Surface::CodexAgent,
+                },
+                model_name: ModelName("Sonnet".into()),
+            })),
+        ),
+        (
+            unheld,
+            Output::Rejected(Refusal::Unheld(Unheld_Data {
+                role_selection: RoleSelection {
+                    role_name: RoleName("book".into()),
+                    surface: Surface::ClaudeAgent,
+                },
+                work_role: WorkRole("Publisher".into()),
+            })),
+        ),
+    ];
+    for (text, reply) in replies {
+        assert_eq!(
+            Potential::<Output>::from(text)
+                .actualize(&mut budget())
+                .unwrap(),
+            reply
+        );
+        let written = reply.datomize(vec![]).protosize().textualize();
+        assert_eq!(
+            Potential::<Output>::from(written)
+                .actualize(&mut budget())
+                .unwrap(),
+            reply
+        );
+    }
+}

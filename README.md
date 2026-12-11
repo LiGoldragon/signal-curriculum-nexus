@@ -44,3 +44,9 @@ dependency order, while placement ordinals follow each payload.
 `RegistryFailure` is `InvalidRoles`, `Unreadable` or `RolesUndeclared`:
 `RolesUndeclared` answers `ComposeRole` when no roles file is set. `Setting`
 is gone: the meta contract names the settings.
+
+A role packet takes its model from the model-role table when it names one of
+the table's roles, and names its own model otherwise. `ComposeRole` is
+refused `Unheld.{ RoleSelection WorkRole }` when no model holds the role it
+names, and `Unrunnable.{ RoleSelection ModelName }` when its surface does not
+run the model.

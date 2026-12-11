@@ -5,14 +5,14 @@ use signal_curriculum_nexus::{
     BodySha256, CallerFaculty, ContextPayloadSha256, ContextProvenance, ContextRendering,
     ContextText, DeclaredPlacement, DeclaredSelector, DescriptionPayloadSha256, DescriptionText,
     Effort, FlowId, Input, IntegrityFailure, MarkdownSegment, MatchedStartupSelection, ModelId,
-    Module, ModuleDescription, ModuleFile, ModuleIdentity, ModuleKind, ModuleReference,
+    ModelName, Module, ModuleDescription, ModuleFile, ModuleIdentity, ModuleKind, ModuleReference,
     ModuleSelector, ModuleSubject, Number, Output, Permission, RecordFailure, RecordsPayloadSha256,
     RecordsText, ReferenceVersion, Refusal, RegistryFailure, RenderedDescription, RenderedSha256,
     RepositoryName, RequestFault, ResolvedModule, Revision, RoleCallers, RoleComposition, RoleName,
     RoleSelection, RoleTools, SegmentByteLength, SegmentSha256, SourceRelativePath, SourceRevision,
     SourceRoot, SourceSha256, StartupComposition, StartupPlacement, StartupSelection, Subversion,
-    SubversionPrefix, Surface, SystemModules, SystemPayloadSha256, SystemText, Target, UserModules,
-    UserPayloadSha256, UserText, Version,
+    SubversionPrefix, Surface, SystemModules, SystemPayloadSha256, SystemText, Target, Unheld_Data,
+    Unrunnable_Data, UserModules, UserPayloadSha256, UserText, Version, WorkRole,
 };
 
 fn identity(text: &str) -> ModuleIdentity {
@@ -214,6 +214,20 @@ fn outputs() -> Vec<Output> {
         Output::Rejected(Refusal::UnknownRole(RoleSelection {
             role_name: RoleName("unlisted".into()),
             surface: Surface::CodexAgent,
+        })),
+        Output::Rejected(Refusal::Unheld(Unheld_Data {
+            role_selection: RoleSelection {
+                role_name: RoleName("book".into()),
+                surface: Surface::ClaudeAgent,
+            },
+            work_role: WorkRole("Publisher".into()),
+        })),
+        Output::Rejected(Refusal::Unrunnable(Unrunnable_Data {
+            role_selection: RoleSelection {
+                role_name: RoleName("tester".into()),
+                surface: Surface::PiAgent,
+            },
+            model_name: ModelName("Sonnet".into()),
         })),
         Output::Rejected(Refusal::RecordMissing(RecordFailure::RootUnavailable)),
         Output::Rejected(Refusal::SourceIntegrity(IntegrityFailure::SelectorOmitted(

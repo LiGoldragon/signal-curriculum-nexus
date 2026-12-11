@@ -1,5 +1,20 @@
 # Upgrades
 
+## 0.15.0 a role packet its model-role table cannot place
+
+`Refusal` gains two variants after `UnknownRole`, so a reply's archive
+moves and both sides take 0.15.0 together:
+
+- `Unheld.{ RoleSelection WorkRole }`: the packet names a role of the
+  model-role table (vision:model-roles:0) that no model holds, or the table
+  cannot be read.
+- `Unrunnable.{ RoleSelection ModelName }`: the model the packet's role or
+  its own declaration names is one its surface does not run, or one with no
+  model id.
+
+`ModelName` and `WorkRole` are plain names, so a model or a role added to
+the table is data. Every other type keeps its shape.
+
 ## 0.14.0 the one codec, and nothing the serving Nexus now answers
 
 The contract moves to the codec every crate of Flow 58d9a7a takes: signal

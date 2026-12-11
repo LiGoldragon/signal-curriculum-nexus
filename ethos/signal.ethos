@@ -8,6 +8,10 @@
 ; The n-th output answers the n-th input. Rejected, past the last input, is
 ; the refusal any input may be answered with, carrying Curriculum's reason.
 ;
+; ComposeRole is refused Unheld when the packet names a role of the
+; model-role table that no model holds, and Unrunnable when its surface does
+; not run the model its role or its own declaration names.
+;
 ; ResolveSkills answers the identities of the modules named and of every
 ; module they depend on, each after its dependencies; ResolveSources answers
 ; the same modules with their source and text. ComposeStartup composes a
@@ -81,6 +85,8 @@ Signal
   ResolvedModule.{ ModuleIdentity RepositoryName SourceRevision SourceRoot SourceRelativePath DeclaredPlacement SourceSha256 BodySha256 String ⟦ String ⟧ }
   RoleName.String
   ModelId.String
+  ModelName.String
+  WorkRole.String
   DescriptionText.String
   ContextText.String
   DescriptionPayloadSha256.String
@@ -105,7 +111,7 @@ Signal
   SystemParts.⟦ NativePart ⟧
   UserParts.⟦ NativePart ⟧
   MatchedStartupComposition.{ MatchedStartupSelection SystemParts UserParts ⟦ SelectorMapping ⟧ RecordsText SystemPayloadSha256 UserPayloadSha256 RecordsPayloadSha256 }
-  Refusal.[ RegistryUnavailable.RegistryFailure InvalidRequest.RequestFault UnknownModule.ModuleReference UnknownRole.RoleSelection RecordMissing.RecordFailure SourceIntegrity.IntegrityFailure ]
+  Refusal.[ RegistryUnavailable.RegistryFailure InvalidRequest.RequestFault UnknownModule.ModuleReference UnknownRole.RoleSelection Unheld.{ RoleSelection WorkRole } Unrunnable.{ RoleSelection ModelName } RecordMissing.RecordFailure SourceIntegrity.IntegrityFailure ]
   SourcePath.String
   Diagnostic.String
   FrontmatterKey.String

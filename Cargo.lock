@@ -347,7 +347,7 @@ dependencies = [
 
 [[package]]
 name = "signal-curriculum-nexus"
-version = "0.14.0"
+version = "0.15.0"
 dependencies = [
  "datom-codec",
  "ethos-zero",
