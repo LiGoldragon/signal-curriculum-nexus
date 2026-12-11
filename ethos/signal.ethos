@@ -1,6 +1,6 @@
 ; The Curriculum Nexus's ordinary wire, as Flow and Curriculum's translator
-; speak it: on a connection to Curriculum's public socket, greeted with this
-; source's digest, one Input is answered by one Output.
+; speak it: on a connection to Curriculum's public socket, greeted with the
+; generated contract digest, one Input is answered by one Output.
 ;
 ; A request selects modules by reference; a result names the declared module.
 ; Single and Pair select the newest module under a version prefix; Exact

@@ -1,5 +1,22 @@
 # Upgrades
 
+## 0.16.0: generated ordinary greeting
+
+The foundation is Signal 16.0.0 (f8483cd), Nexus 0.17.0 (7708f8f) and
+codec 0.41.0 (f95ddde) with Protos e1d7e966. Translation takes
+translator-contract 0.4.0 from 2d7f0e5 and its caller type from
+translator 0.13.0 at ec49803.
+
+Ethos Zero 41 emits `DIGEST` and the `signal::Contracted` implementation
+for `Input`. The greeting identifies both this declaration and the Nexus
+namespace it imports for `Unobserved`; it no longer hashes the contract
+source alone. `ETHOS` still exposes the source.
+
+Public requests and replies keep their shapes. The 0.15.1 and 0.16.0
+greetings do not match: a greeted caller must take this ordinary contract
+with Curriculum 0.4.4. This includes the translator, `curriculum-project`
+and any Flow built to use Curriculum’s greeted public socket.
+
 ## 0.15.1 — dependency revision
 
 The public contract takes `Unobserved` from nexus `aaf1949` and the
