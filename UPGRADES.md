@@ -1,5 +1,55 @@
 # Upgrades
 
+## 0.14.0 the one codec, and nothing the serving Nexus now answers
+
+The contract moves to the codec every crate of Flow 58d9a7a takes: signal
+13.0.0 (5864ab82), datom-codec 0.40.0 (740e59ca), protos 0.37.0 (e1d7e966)
+and the generator ethos-zero 36.0.0 (e6081fcc). `ethos/signal.ethos` is
+ported whole to its syntax, `⟦ T ⟧` where it wrote `Vector<T>`, and
+`src/generated/signal.rs` is regenerated with it: the generated Rust names
+`alloc::` and `core::` paths, derives `Compositional` where it derived
+`Composing`, and keeps every other type's shape. `Input` implements
+`signal::Contracted` with the authored source as its `CONTRACT_SOURCE`,
+exposed as `ETHOS`, so a connection greets with the contract's digest. The
+`datom` feature now also turns on `signal/datom`.
+
+The `translating` feature is new: under it `Input` implements
+`translator_contract::Enveloping` (translator 08f3f45; the Caller is
+translator 834a40c's) and `Output` implements `Answered`, each carrying the
+value as it is, so the shared translator adapter serves Curriculum's text.
+
+Removed:
+
+- The whole CST1 graph: `MatchedInput`, `MatchedOutput`, `StartupRefusal`,
+  `SelectorRefusal`, `SelectorStanding` and `SelectorResolution`;
+  `src/matched.rs` with its `OFFER`, `CONTRACT_SOURCE`, `FRAME_LIMIT` and
+  `FrameLength`; and `ethos/cst1.offer`. The serving Nexus greets by the
+  contract digest, so no offer is needed and no second socket. The ordinary
+  `ComposeMatchedStartup`, with its selection, composition, mappings,
+  provenance and rendering types, stays.
+- `Setting`, with `RegistryFailure::Unset` and `RegistryFailure::Unsupported`:
+  the settings are the meta contract's, and a request names none.
+- `Refusal::Undecodable`: the serving Nexus answers a frame that does not
+  restore itself (nexus 2cfaf66, `ExchangeFault::UnreadableQuery`), so
+  Curriculum never sees one.
+- `Refusal::MemoryUnavailable`: the new Curriculum has no memory actor that
+  can be unavailable.
+
+Added: `RegistryFailure::RolesUndeclared`, the answer to `ComposeRole` when no
+roles file is set. `SourceFault::RefreshUnobserved`, right after
+`RefreshUnstartable`, carries the shared library's `nexus::Unobserved` whole
+(nexus 2cfaf66, imported as `[ :nexus:[ Unobserved ] ]`): the refresh is an
+emission Curriculum's translator makes, and an emission that went unobserved
+is neither a failed nor an unstarted refresh. The `datom` feature also turns
+on `nexus/datom`. `RegistryFailure` is `InvalidRoles`, `Unreadable`,
+`RolesUndeclared`; `Refusal` is `RegistryUnavailable`, `InvalidRequest`,
+`UnknownModule`, `UnknownRole`, `RecordMissing`, `SourceIntegrity`.
+
+The archive of `Refusal` and `RegistryFailure` changes, since variants leave
+and join. Callers move with Curriculum 0.4.0 and a Flow after 0.99, together:
+bare frames have no negotiation and must not be decoded across these
+revisions.
+
 ## 0.13.0 typed refusals
 
 The ordinary `Rejected` stays at output position 7 but carries a `Refusal`,

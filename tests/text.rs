@@ -302,3 +302,20 @@ fn a_refusal_has_datom_vocabulary_instead_of_a_reason_string() {
             .is_err()
     );
 }
+
+#[test]
+fn undeclared_roles_are_a_registry_refusal_in_text() {
+    use signal_curriculum_nexus::{Refusal, RegistryFailure};
+
+    let text = "Rejected.RegistryUnavailable.RolesUndeclared";
+    let reply = Output::Rejected(Refusal::RegistryUnavailable(
+        RegistryFailure::RolesUndeclared,
+    ));
+    assert_eq!(
+        Potential::<Output>::from(text)
+            .actualize(&mut budget())
+            .unwrap(),
+        reply
+    );
+    assert_eq!(reply.datomize(vec![]).protosize().textualize(), text);
+}

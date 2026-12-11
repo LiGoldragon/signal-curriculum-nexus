@@ -18,6 +18,7 @@
           signal-curriculum-nexus = check "signal-curriculum-nexus" [
             "default"
             "datom"
+            "translating"
           ];
         };
 

@@ -9,10 +9,10 @@ use signal_curriculum_nexus::{
     ModuleSelector, ModuleSubject, Number, Output, Permission, RecordFailure, RecordsPayloadSha256,
     RecordsText, ReferenceVersion, Refusal, RegistryFailure, RenderedDescription, RenderedSha256,
     RepositoryName, RequestFault, ResolvedModule, Revision, RoleCallers, RoleComposition, RoleName,
-    RoleSelection, RoleTools, SegmentByteLength, SegmentSha256, Setting, SourceRelativePath,
-    SourceRevision, SourceRoot, SourceSha256, StartupComposition, StartupPlacement,
-    StartupSelection, Subversion, SubversionPrefix, Surface, SystemModules, SystemPayloadSha256,
-    SystemText, Target, UserModules, UserPayloadSha256, UserText, Version,
+    RoleSelection, RoleTools, SegmentByteLength, SegmentSha256, SourceRelativePath, SourceRevision,
+    SourceRoot, SourceSha256, StartupComposition, StartupPlacement, StartupSelection, Subversion,
+    SubversionPrefix, Surface, SystemModules, SystemPayloadSha256, SystemText, Target, UserModules,
+    UserPayloadSha256, UserText, Version,
 };
 
 fn identity(text: &str) -> ModuleIdentity {
@@ -204,11 +204,9 @@ fn outputs() -> Vec<Output> {
             description_payload_sha256: DescriptionPayloadSha256("1".repeat(64)),
             context_payload_sha256: ContextPayloadSha256("2".repeat(64)),
         }),
-        Output::Rejected(Refusal::Undecodable),
-        Output::Rejected(Refusal::MemoryUnavailable),
-        Output::Rejected(Refusal::RegistryUnavailable(RegistryFailure::Unset(
-            Setting::RecordsDirectory,
-        ))),
+        Output::Rejected(Refusal::RegistryUnavailable(
+            RegistryFailure::RolesUndeclared,
+        )),
         Output::Rejected(Refusal::InvalidRequest(RequestFault::InvalidSelector(
             ModuleSelector("vision:example".into()),
         ))),
@@ -292,6 +290,31 @@ fn source_refusals_retain_the_operands_reported_by_the_registry() {
     });
     for refusal in admission.chain(held) {
         let output = Output::Rejected(refusal);
+        let bytes = rkyv::to_bytes::<rkyv::rancor::Error>(&output).unwrap();
+        assert_eq!(
+            rkyv::from_bytes::<Output, rkyv::rancor::Error>(&bytes).unwrap(),
+            output
+        );
+    }
+}
+
+#[test]
+fn an_unobserved_refresh_keeps_the_library_value_whole() {
+    use nexus::{Rejection, Unobserved};
+    use signal_curriculum_nexus::{InvalidSource_Data, SourceFailure, SourceFault, SourcePath};
+
+    for unobserved in [
+        Unobserved::Unsubmitted,
+        Unobserved::Rejected(Rejection::Unadmitted),
+        Unobserved::Rejected(Rejection::Undecodable),
+        Unobserved::Unanswered,
+    ] {
+        let output = Output::Rejected(Refusal::RegistryUnavailable(RegistryFailure::Unreadable(
+            SourceFailure::InvalidSource(InvalidSource_Data {
+                source_path: SourcePath("/refresh".into()),
+                source_fault: SourceFault::RefreshUnobserved(unobserved),
+            }),
+        )));
         let bytes = rkyv::to_bytes::<rkyv::rancor::Error>(&output).unwrap();
         assert_eq!(
             rkyv::from_bytes::<Output, rkyv::rancor::Error>(&bytes).unwrap(),

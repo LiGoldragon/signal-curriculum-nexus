@@ -1,6 +1,6 @@
-; The Curriculum Nexus's wire, as Flow, the curriculum CLI and
-; curriculum-deploy speak it: one big-endian u32 length-prefixed rkyv Input
-; frame on a connection to Curriculum's socket, one Output frame back.
+; The Curriculum Nexus's ordinary wire, as Flow and Curriculum's translator
+; speak it: on a connection to Curriculum's public socket, greeted with this
+; source's digest, one Input is answered by one Output.
 ;
 ; A request selects modules by reference; a result names the declared module.
 ; Single and Pair select the newest module under a version prefix; Exact
@@ -18,18 +18,18 @@
 ; its digest, ordinal and provenance, the prelude inside the first part, and
 ; each declared selector mapped to its part; it travels on this same frame.
 Signal
-[]
+[ :nexus:[ Unobserved ] ]
 [ Modules
   ModulesVerbose
-  ResolveSkills.Vector<ModuleReference>
-  ResolveSources.Vector<ModuleReference>
+  ResolveSkills.⟦ ModuleReference ⟧
+  ResolveSources.⟦ ModuleReference ⟧
   ComposeStartup.StartupSelection
   ComposeRole.RoleSelection
   ComposeMatchedStartup.MatchedStartupSelection ]
-[ Modules.Vector<Module>
-  ModulesVerbose.Vector<ModuleDescription>
-  SkillsResolved.Vector<ModuleIdentity>
-  SourcesResolved.Vector<ResolvedModule>
+[ Modules.⟦ Module ⟧
+  ModulesVerbose.⟦ ModuleDescription ⟧
+  SkillsResolved.⟦ ModuleIdentity ⟧
+  SourcesResolved.⟦ ResolvedModule ⟧
   StartupComposed.StartupComposition
   RoleComposed.RoleComposition
   MatchedStartupComposed.MatchedStartupComposition
@@ -66,8 +66,8 @@ Signal
   FacultyDomain.String
   CallerFaculty.{ FacultyRole FacultyDomain }
   StartupPlacement.[ System User ]
-  SystemModules.Vector<ModuleReference>
-  UserModules.Vector<ModuleReference>
+  SystemModules.⟦ ModuleReference ⟧
+  UserModules.⟦ ModuleReference ⟧
   FlowId.String
   SystemText.String
   UserText.String
@@ -75,10 +75,10 @@ Signal
   SystemPayloadSha256.String
   UserPayloadSha256.String
   RecordsPayloadSha256.String
-  StartupSelection.{ CallerFaculty Target SystemModules UserModules Vector<FlowId> }
+  StartupSelection.{ CallerFaculty Target SystemModules UserModules ⟦ FlowId ⟧ }
   ContextProvenance.{ ModuleIdentity RepositoryName SourceRevision SourceRelativePath SourceSha256 BodySha256 RenderedSha256 StartupPlacement Integer ContextRendering }
-  StartupComposition.{ SystemText UserText RecordsText SystemPayloadSha256 UserPayloadSha256 RecordsPayloadSha256 Vector<ContextProvenance> }
-  ResolvedModule.{ ModuleIdentity RepositoryName SourceRevision SourceRoot SourceRelativePath DeclaredPlacement SourceSha256 BodySha256 String Vector<String> }
+  StartupComposition.{ SystemText UserText RecordsText SystemPayloadSha256 UserPayloadSha256 RecordsPayloadSha256 ⟦ ContextProvenance ⟧ }
+  ResolvedModule.{ ModuleIdentity RepositoryName SourceRevision SourceRoot SourceRelativePath DeclaredPlacement SourceSha256 BodySha256 String ⟦ String ⟧ }
   RoleName.String
   ModelId.String
   DescriptionText.String
@@ -88,13 +88,13 @@ Signal
   Permission.[ Restricted Unrestricted ]
   Effort.[ Low Medium High Xhigh ]
   Surface.[ ClaudeAgent CodexAgent PiAgent ]
-  RoleTools.[ Inherit Explicit.Vector<String> ]
-  RoleCallers.[ Any Only.Vector<CallerFaculty> ]
+  RoleTools.[ Inherit Explicit.⟦ String ⟧ ]
+  RoleCallers.[ Any Only.⟦ CallerFaculty ⟧ ]
   RoleSelection.{ RoleName Surface }
-  RoleComposition.{ RoleName Surface ModelId Effort Permission DescriptionText ContextText RoleTools RoleCallers Vector<ContextProvenance> DescriptionPayloadSha256 ContextPayloadSha256 }
+  RoleComposition.{ RoleName Surface ModelId Effort Permission DescriptionText ContextText RoleTools RoleCallers ⟦ ContextProvenance ⟧ DescriptionPayloadSha256 ContextPayloadSha256 }
   ModuleSelector.String
   DeclaredSelector.{ ModuleSelector StartupPlacement }
-  MatchedStartupSelection.{ CallerFaculty Target Vector<DeclaredSelector> Vector<FlowId> }
+  MatchedStartupSelection.{ CallerFaculty Target ⟦ DeclaredSelector ⟧ ⟦ FlowId ⟧ }
   SelectorOrdinal.Integer
   PlacementOrdinal.Integer
   CompositionOrdinal.Integer
@@ -102,18 +102,17 @@ Signal
   NativePartText.String
   NativePartSha256.String
   NativePart.{ NativePartText NativePartSha256 CompositionOrdinal ContextProvenance }
-  SystemParts.Vector<NativePart>
-  UserParts.Vector<NativePart>
-  MatchedStartupComposition.{ MatchedStartupSelection SystemParts UserParts Vector<SelectorMapping> RecordsText SystemPayloadSha256 UserPayloadSha256 RecordsPayloadSha256 }
-  Refusal.[ Undecodable MemoryUnavailable RegistryUnavailable.RegistryFailure InvalidRequest.RequestFault UnknownModule.ModuleReference UnknownRole.RoleSelection RecordMissing.RecordFailure SourceIntegrity.IntegrityFailure ]
-  Setting.[ ContextLayout PsycheRepository MindContext FieldContext RefreshProgram RecordsDirectory Roles ]
+  SystemParts.⟦ NativePart ⟧
+  UserParts.⟦ NativePart ⟧
+  MatchedStartupComposition.{ MatchedStartupSelection SystemParts UserParts ⟦ SelectorMapping ⟧ RecordsText SystemPayloadSha256 UserPayloadSha256 RecordsPayloadSha256 }
+  Refusal.[ RegistryUnavailable.RegistryFailure InvalidRequest.RequestFault UnknownModule.ModuleReference UnknownRole.RoleSelection RecordMissing.RecordFailure SourceIntegrity.IntegrityFailure ]
   SourcePath.String
   Diagnostic.String
   FrontmatterKey.String
   VisibilityValue.String
-  RegistryFailure.[ Unset.Setting Unsupported.Setting InvalidRoles.RoleFault Unreadable.SourceFailure ]
+  RegistryFailure.[ InvalidRoles.RoleFault Unreadable.SourceFailure RolesUndeclared ]
   SourceFailure.[ InvalidSource.{ SourcePath SourceFault } DuplicateModule.ModuleIdentity UnheldDependency.{ ModuleIdentity ModuleSelector } DependencyCycle.ModuleIdentity ]
-  SourceFault.[ Unreadable.Diagnostic RefreshFailed RefreshUnstartable.Diagnostic DetachedHead UnbornBranch InvalidRevision OverlappingRoots DeclarationsNotFile DeclarationsUnparsable.Diagnostic DeclarationsUnsupported NegativeVersion.ReferenceVersion SharedSourceFile.{ ModuleSelector ModuleSelector } MisnamedFile.{ ModuleSelector ModuleFile } Authored.ModuleFault ]
+  SourceFault.[ Unreadable.Diagnostic RefreshFailed RefreshUnstartable.Diagnostic RefreshUnobserved.Unobserved DetachedHead UnbornBranch InvalidRevision OverlappingRoots DeclarationsNotFile DeclarationsUnparsable.Diagnostic DeclarationsUnsupported NegativeVersion.ReferenceVersion SharedSourceFile.{ ModuleSelector ModuleSelector } MisnamedFile.{ ModuleSelector ModuleFile } Authored.ModuleFault ]
   IntegrityFailure.[ HeldModule.{ ModuleIdentity ModuleFault } Closure.SourceFailure TooManyModules SelectorOmitted.ModuleSelector ]
   ModuleFault.[ Unreadable.Diagnostic SourceChanged OutsideRoots Frontmatter.FrontmatterFault Description.DescriptionFault Template.TemplateFault NameMismatch.SourceRelativePath InvalidMarkdownDescription SegmentTooLarge ]
   FrontmatterFault.[ Unterminated EmptyBody DuplicateVisibility InvalidVisibility.VisibilityValue UnsupportedContinuation UnsupportedSyntax DuplicateKey UnsupportedKey.FrontmatterKey OrphanContinuation DuplicateDescription DependenciesNotList InvalidDependency ]
@@ -122,13 +121,4 @@ Signal
   RequestFault.[ InvalidCallerFaculty InvalidReference.ModuleReference InvalidSelector.ModuleSelector Duplicate.ModuleSelector WrongPlacement.ModuleSelector NothingSelected NoSpiritOrIntent ]
   RecordFailure.[ RootUnavailable Flow.{ FlowId RecordFault } ]
   RecordFault.[ InvalidFlowId NoFlowDirectory OutsideRoot TopicUnreadable TopicNotDirectory FileUnreadable FileNotRegular FileChanged FileNotText ]
-  RoleFault.[ InvalidMetadata InvalidModuleId DuplicateModuleId EmptyContext InvalidTool EmptyCallers InvalidCaller UnresolvedDescription ]
-  StartupRefusal.[ InvalidSelection.RequestFault Unheld.ModuleSelector RecordMissing.RecordFailure RegistryUnavailable.RegistryFailure SourceIntegrity.IntegrityFailure ]
-  SelectorRefusal.[ RegistryUnavailable.RegistryFailure SourceIntegrity.IntegrityFailure ]
-  SelectorStanding.[ Held.ModuleIdentity Unheld InvalidSelector Refused.SelectorRefusal ]
-  SelectorResolution.{ ModuleSelector SelectorStanding }
-  MatchedInput.[ ComposeStartup.MatchedStartupSelection ResolveSelector.ModuleSelector ]
-  MatchedOutput.[ StartupComposed.MatchedStartupComposition StartupRefused.StartupRefusal SelectorResolved.SelectorResolution InvalidRequest ] ]
-
-; CST1 types are siblings of the existing bare-archive Input and Output.
-; They are used only after the exact contract greeting on the matched socket.
+  RoleFault.[ InvalidMetadata InvalidModuleId DuplicateModuleId EmptyContext InvalidTool EmptyCallers InvalidCaller UnresolvedDescription ] ]
