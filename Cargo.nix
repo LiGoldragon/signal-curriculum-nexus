@@ -627,8 +627,8 @@ rec {
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/nexus";
-          rev = "2cfaf660a2ccbdae42f45579f29d97b51b3ff0a4";
-          sha256 = "0vfynnac95qrpj2amlmsqx9l630r7025fvdnxf1ighvafrk9cn35";
+          rev = "aaf194984f5132a55a599288bc042687cd6b708d";
+          sha256 = "0zdjs9s3ffymc5x2la7fqmm21p7q4sgzhvrz4fkrwzsx25ixhvh5";
         };
         dependencies = [
           {
@@ -1216,7 +1216,7 @@ rec {
       };
       "signal-curriculum-nexus" = rec {
         crateName = "signal-curriculum-nexus";
-        version = "0.15.0";
+        version = "0.15.1";
         edition = "2024";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "signal_curriculum_nexus";
@@ -1533,8 +1533,8 @@ rec {
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/translator";
-          rev = "08f3f45b7ef51dc00270a028387ce01cc609e8c0";
-          sha256 = "01d7pdw614cia91nqv7zkz3xj9j4bcv9p3k3azaa8r77f78hzrf6";
+          rev = "86999b77d274d47d26775b1cc7ebfcffa5a3ac73";
+          sha256 = "1447g1ja4wb8989fkmjrwv2yfj0fkd8ay7021q2z353qmbg081a4";
         };
         libName = "translator_contract";
         dependencies = [

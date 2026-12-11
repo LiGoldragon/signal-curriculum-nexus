@@ -185,7 +185,7 @@ dependencies = [
 [[package]]
 name = "nexus"
 version = "0.15.0"
-source = "git+https://github.com/LiGoldragon/nexus?rev=2cfaf660a2ccbdae42f45579f29d97b51b3ff0a4#2cfaf660a2ccbdae42f45579f29d97b51b3ff0a4"
+source = "git+https://github.com/LiGoldragon/nexus?rev=aaf194984f5132a55a599288bc042687cd6b708d#aaf194984f5132a55a599288bc042687cd6b708d"
 dependencies = [
  "datom-codec",
  "ethos-zero",
@@ -347,7 +347,7 @@ dependencies = [
 
 [[package]]
 name = "signal-curriculum-nexus"
-version = "0.15.0"
+version = "0.15.1"
 dependencies = [
  "datom-codec",
  "ethos-zero",
@@ -450,7 +450,7 @@ dependencies = [
 [[package]]
 name = "translator-contract"
 version = "0.2.0"
-source = "git+https://github.com/LiGoldragon/translator?rev=08f3f45b7ef51dc00270a028387ce01cc609e8c0#08f3f45b7ef51dc00270a028387ce01cc609e8c0"
+source = "git+https://github.com/LiGoldragon/translator?rev=86999b77d274d47d26775b1cc7ebfcffa5a3ac73#86999b77d274d47d26775b1cc7ebfcffa5a3ac73"
 dependencies = [
  "rkyv",
 ]

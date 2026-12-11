@@ -1,5 +1,12 @@
 # Upgrades
 
+## 0.15.1 — dependency revision
+
+The public contract takes `Unobserved` from nexus `aaf1949` and the
+translation traits from translator `86999b7`, so it uses the same Rust
+types as Curriculum 0.4.3. The Ethos source, Signal greeting and archive
+layout are unchanged.
+
 ## 0.15.0 a role packet its model-role table cannot place
 
 `Refusal` gains two variants after `UnknownRole`, so a reply's archive
