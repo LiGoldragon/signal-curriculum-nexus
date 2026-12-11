@@ -4,14 +4,15 @@
 use signal_curriculum_nexus::{
     BodySha256, CallerFaculty, ContextPayloadSha256, ContextProvenance, ContextRendering,
     ContextText, DeclaredPlacement, DeclaredSelector, DescriptionPayloadSha256, DescriptionText,
-    Effort, FlowId, Input, MarkdownSegment, MatchedStartupSelection, ModelId, Module,
-    ModuleDescription, ModuleFile, ModuleIdentity, ModuleKind, ModuleReference, ModuleSelector,
-    ModuleSubject, Number, Output, Permission, RecordsPayloadSha256, RecordsText, ReferenceVersion,
-    RenderedDescription, RenderedSha256, RepositoryName, ResolvedModule, Revision, RoleCallers,
-    RoleComposition, RoleName, RoleSelection, RoleTools, SegmentByteLength, SegmentSha256,
-    SourceRelativePath, SourceRevision, SourceRoot, SourceSha256, StartupComposition,
-    StartupPlacement, StartupSelection, Subversion, SubversionPrefix, Surface, SystemModules,
-    SystemPayloadSha256, SystemText, Target, UserModules, UserPayloadSha256, UserText, Version,
+    Effort, FlowId, Input, IntegrityFailure, MarkdownSegment, MatchedStartupSelection, ModelId,
+    Module, ModuleDescription, ModuleFile, ModuleIdentity, ModuleKind, ModuleReference,
+    ModuleSelector, ModuleSubject, Number, Output, Permission, RecordFailure, RecordsPayloadSha256,
+    RecordsText, ReferenceVersion, Refusal, RegistryFailure, RenderedDescription, RenderedSha256,
+    RepositoryName, RequestFault, ResolvedModule, Revision, RoleCallers, RoleComposition, RoleName,
+    RoleSelection, RoleTools, SegmentByteLength, SegmentSha256, Setting, SourceRelativePath,
+    SourceRevision, SourceRoot, SourceSha256, StartupComposition, StartupPlacement,
+    StartupSelection, Subversion, SubversionPrefix, Surface, SystemModules, SystemPayloadSha256,
+    SystemText, Target, UserModules, UserPayloadSha256, UserText, Version,
 };
 
 fn identity(text: &str) -> ModuleIdentity {
@@ -203,7 +204,23 @@ fn outputs() -> Vec<Output> {
             description_payload_sha256: DescriptionPayloadSha256("1".repeat(64)),
             context_payload_sha256: ContextPayloadSha256("2".repeat(64)),
         }),
-        Output::Rejected("unknown role/surface".into()),
+        Output::Rejected(Refusal::Undecodable),
+        Output::Rejected(Refusal::MemoryUnavailable),
+        Output::Rejected(Refusal::RegistryUnavailable(RegistryFailure::Unset(
+            Setting::RecordsDirectory,
+        ))),
+        Output::Rejected(Refusal::InvalidRequest(RequestFault::InvalidSelector(
+            ModuleSelector("vision:example".into()),
+        ))),
+        Output::Rejected(Refusal::UnknownModule(reference(exact_identity()))),
+        Output::Rejected(Refusal::UnknownRole(RoleSelection {
+            role_name: RoleName("unlisted".into()),
+            surface: Surface::CodexAgent,
+        })),
+        Output::Rejected(Refusal::RecordMissing(RecordFailure::RootUnavailable)),
+        Output::Rejected(Refusal::SourceIntegrity(IntegrityFailure::SelectorOmitted(
+            ModuleSelector("intent:example:1".into()),
+        ))),
     ]
 }
 
@@ -237,4 +254,48 @@ fn an_input_frame_is_not_read_as_an_output() {
     }))
     .expect("archive input");
     assert!(rkyv::from_bytes::<Output, rkyv::rancor::Error>(&frame).is_err());
+}
+
+#[test]
+fn source_refusals_retain_the_operands_reported_by_the_registry() {
+    use signal_curriculum_nexus::{
+        FrontmatterFault, HeldModule_Data, InvalidSource_Data, MisnamedFile_Data, ModuleFault,
+        SourceFailure, SourceFault, SourcePath, VisibilityValue,
+    };
+
+    let bad_file = SourceFault::MisnamedFile(MisnamedFile_Data {
+        module_selector: ModuleSelector("vision:example:2".into()),
+        module_file: ModuleFile("vision/example/three.md".into()),
+    });
+    let bad_version = SourceFault::NegativeVersion(ReferenceVersion::Exact(Number {
+        version: Version(2),
+        subversion: Subversion(-1),
+        revision: Revision(5),
+    }));
+    let admission = [bad_version, bad_file].into_iter().map(|source_fault| {
+        Refusal::RegistryUnavailable(RegistryFailure::Unreadable(SourceFailure::InvalidSource(
+            InvalidSource_Data {
+                source_path: SourcePath("modules.datom".into()),
+                source_fault,
+            },
+        )))
+    });
+    let bad_visibility = ModuleFault::Frontmatter(FrontmatterFault::InvalidVisibility(
+        VisibilityValue("either".into()),
+    ));
+    let bad_name = ModuleFault::NameMismatch(SourceRelativePath("vision/other/2.3.5.md".into()));
+    let held = [bad_name, bad_visibility].into_iter().map(|module_fault| {
+        Refusal::SourceIntegrity(IntegrityFailure::HeldModule(HeldModule_Data {
+            module_identity: exact_identity(),
+            module_fault,
+        }))
+    });
+    for refusal in admission.chain(held) {
+        let output = Output::Rejected(refusal);
+        let bytes = rkyv::to_bytes::<rkyv::rancor::Error>(&output).unwrap();
+        assert_eq!(
+            rkyv::from_bytes::<Output, rkyv::rancor::Error>(&bytes).unwrap(),
+            output
+        );
+    }
 }

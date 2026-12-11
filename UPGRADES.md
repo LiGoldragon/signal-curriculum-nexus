@@ -1,5 +1,13 @@
 # Upgrades
 
+## 0.13.0 typed refusals
+
+The ordinary `Rejected` stays at output position 7 but carries a `Refusal`,
+not a string. The CST1 startup and selector refusals also carry typed
+causes. Its offer keeps the CST1 greeting and identifies the new contract.
+Switch the ordinary server and clients together: bare frames have no
+negotiation and must not be decoded across these revisions.
+
 ## 0.12.6 formatted
 
 0.12.5's nesting is formatted as rustfmt writes it, so the gate's `fmt` check

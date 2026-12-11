@@ -4,9 +4,9 @@
 use signal_curriculum_nexus::{
     Answerable, Answering, CallerFaculty, DeclaredSelector, Input, MatchedStartupComposition,
     MatchedStartupSelection, ModuleIdentity, ModuleKind, ModuleReference, ModuleSelector,
-    ModuleSubject, Number, Output, ReferenceVersion, ResolvedModule, Revision, RoleComposition,
-    RoleName, RoleSelection, StartupComposition, StartupPlacement, StartupSelection, Subversion,
-    Surface, Target, Version,
+    ModuleSubject, Number, Output, ReferenceVersion, Refusal, RequestFault, ResolvedModule,
+    Revision, RoleComposition, RoleName, RoleSelection, StartupComposition, StartupPlacement,
+    StartupSelection, Subversion, Surface, Target, Version,
 };
 
 /// Answers a major-prefix request with a concrete declaration.
@@ -64,23 +64,28 @@ impl Answering for Echo {
         &self,
         _startup_selection: &StartupSelection,
     ) -> Result<StartupComposition, Output> {
-        Err(Output::Rejected("compose_startup".into()))
+        Err(Output::Rejected(Refusal::InvalidRequest(
+            RequestFault::NothingSelected,
+        )))
     }
 
     fn compose_role(&self, role_selection: &RoleSelection) -> Result<RoleComposition, Output> {
-        Err(Output::Rejected(role_selection.role_name.0.clone()))
+        Err(Output::Rejected(Refusal::UnknownRole(
+            role_selection.clone(),
+        )))
     }
 
     fn compose_matched_startup(
         &self,
         matched_startup_selection: &MatchedStartupSelection,
     ) -> Result<MatchedStartupComposition, Output> {
-        Err(Output::Rejected(
-            matched_startup_selection.declared_selector_vector[0]
-                .module_selector
-                .0
-                .clone(),
-        ))
+        Err(Output::Rejected(Refusal::InvalidRequest(
+            RequestFault::WrongPlacement(
+                matched_startup_selection.declared_selector_vector[0]
+                    .module_selector
+                    .clone(),
+            ),
+        )))
     }
 }
 
@@ -111,7 +116,10 @@ fn a_refusal_is_answered_whole() {
             surface: Surface::ClaudeAgent,
         })
         .answer(&Echo),
-        Output::Rejected("read-trivial".into())
+        Output::Rejected(Refusal::UnknownRole(RoleSelection {
+            role_name: RoleName("read-trivial".into()),
+            surface: Surface::ClaudeAgent
+        }))
     );
 }
 
@@ -131,6 +139,8 @@ fn a_matched_startup_lands_on_its_own_capability_on_the_ordinary_wire() {
             flow_id_vector: Vec::new(),
         })
         .answer(&Echo),
-        Output::Rejected("spirit:core:0".into())
+        Output::Rejected(Refusal::InvalidRequest(RequestFault::WrongPlacement(
+            ModuleSelector("spirit:core:0".into())
+        )))
     );
 }

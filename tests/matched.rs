@@ -38,3 +38,45 @@ fn offer_fences_the_current_contract() {
     assert_eq!(&OFFER[..8], b"\0\0\0\0CST1");
     assert_eq!(&OFFER[8..], &Sha256::digest(CONTRACT_SOURCE)[..]);
 }
+
+#[test]
+fn startup_and_selector_refusals_cross_the_matched_archive_whole() {
+    use signal_curriculum_nexus::{
+        Flow_Data, FlowId, IntegrityFailure, RecordFailure, RecordFault, RegistryFailure,
+        RequestFault, SelectorRefusal, Setting, StartupRefusal,
+    };
+
+    let selector = ModuleSelector("intent:example:1.2".into());
+    let registry = RegistryFailure::Unset(Setting::PsycheRepository);
+    let integrity = IntegrityFailure::SelectorOmitted(selector.clone());
+    let startup = [
+        StartupRefusal::InvalidSelection(RequestFault::Duplicate(selector.clone())),
+        StartupRefusal::Unheld(selector.clone()),
+        StartupRefusal::RecordMissing(RecordFailure::Flow(Flow_Data {
+            flow_id: FlowId("previous".into()),
+            record_fault: RecordFault::FileNotText,
+        })),
+        StartupRefusal::RegistryUnavailable(registry.clone()),
+        StartupRefusal::SourceIntegrity(integrity.clone()),
+    ];
+    let refused_selector = [
+        SelectorRefusal::RegistryUnavailable(registry),
+        SelectorRefusal::SourceIntegrity(integrity),
+    ];
+    let outputs = startup
+        .into_iter()
+        .map(MatchedOutput::StartupRefused)
+        .chain(refused_selector.into_iter().map(|refusal| {
+            MatchedOutput::SelectorResolved(SelectorResolution {
+                module_selector: selector.clone(),
+                selector_standing: SelectorStanding::Refused(refusal),
+            })
+        }));
+    for output in outputs {
+        let bytes = rkyv::to_bytes::<rkyv::rancor::Error>(&output).unwrap();
+        assert_eq!(
+            rkyv::from_bytes::<MatchedOutput, rkyv::rancor::Error>(&bytes).unwrap(),
+            output
+        );
+    }
+}

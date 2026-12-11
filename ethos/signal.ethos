@@ -33,7 +33,7 @@ Signal
   StartupComposed.StartupComposition
   RoleComposed.RoleComposition
   MatchedStartupComposed.MatchedStartupComposition
-  Rejected.String ]
+  Rejected.Refusal ]
 [ ModuleKind.[ Spirit Intent Vision Knowledge Inquiry Compensation Role Raw Notion State Rationale ]
   Version.Integer
   Subversion.Integer
@@ -105,8 +105,26 @@ Signal
   SystemParts.Vector<NativePart>
   UserParts.Vector<NativePart>
   MatchedStartupComposition.{ MatchedStartupSelection SystemParts UserParts Vector<SelectorMapping> RecordsText SystemPayloadSha256 UserPayloadSha256 RecordsPayloadSha256 }
-  StartupRefusal.[ InvalidSelection.String Unheld.ModuleSelector RecordMissing.String RegistryUnavailable.String SourceIntegrity.String ]
-  SelectorRefusal.[ RegistryUnavailable.String SourceIntegrity.String ]
+  Refusal.[ Undecodable MemoryUnavailable RegistryUnavailable.RegistryFailure InvalidRequest.RequestFault UnknownModule.ModuleReference UnknownRole.RoleSelection RecordMissing.RecordFailure SourceIntegrity.IntegrityFailure ]
+  Setting.[ ContextLayout PsycheRepository MindContext FieldContext RefreshProgram RecordsDirectory Roles ]
+  SourcePath.String
+  Diagnostic.String
+  FrontmatterKey.String
+  VisibilityValue.String
+  RegistryFailure.[ Unset.Setting Unsupported.Setting InvalidRoles.RoleFault Unreadable.SourceFailure ]
+  SourceFailure.[ InvalidSource.{ SourcePath SourceFault } DuplicateModule.ModuleIdentity UnheldDependency.{ ModuleIdentity ModuleSelector } DependencyCycle.ModuleIdentity ]
+  SourceFault.[ Unreadable.Diagnostic RefreshFailed RefreshUnstartable.Diagnostic DetachedHead UnbornBranch InvalidRevision OverlappingRoots DeclarationsNotFile DeclarationsUnparsable.Diagnostic DeclarationsUnsupported NegativeVersion.ReferenceVersion SharedSourceFile.{ ModuleSelector ModuleSelector } MisnamedFile.{ ModuleSelector ModuleFile } Authored.ModuleFault ]
+  IntegrityFailure.[ HeldModule.{ ModuleIdentity ModuleFault } Closure.SourceFailure TooManyModules SelectorOmitted.ModuleSelector ]
+  ModuleFault.[ Unreadable.Diagnostic SourceChanged OutsideRoots Frontmatter.FrontmatterFault Description.DescriptionFault Template.TemplateFault NameMismatch.SourceRelativePath InvalidMarkdownDescription SegmentTooLarge ]
+  FrontmatterFault.[ Unterminated EmptyBody DuplicateVisibility InvalidVisibility.VisibilityValue UnsupportedContinuation UnsupportedSyntax DuplicateKey UnsupportedKey.FrontmatterKey OrphanContinuation DuplicateDescription DependenciesNotList InvalidDependency ]
+  DescriptionFault.[ BlockOrCollection TrailingTokens UnterminatedEscape ShortUnicodeEscape InvalidUnicodeEscape InvalidUnicodeScalar UnsupportedEscape UnterminatedQuote ContinuedQuote BlockStyle BlockHeaderSuffix BlockHeader InsufficientIndentation OverindentedFirstLine ]
+  TemplateFault.[ ElseWithoutCondition DuplicateElse EndifWithoutCondition UnsupportedDirective UnresolvedVariable Unterminated ]
+  RequestFault.[ InvalidCallerFaculty InvalidReference.ModuleReference InvalidSelector.ModuleSelector Duplicate.ModuleSelector WrongPlacement.ModuleSelector NothingSelected NoSpiritOrIntent ]
+  RecordFailure.[ RootUnavailable Flow.{ FlowId RecordFault } ]
+  RecordFault.[ InvalidFlowId NoFlowDirectory OutsideRoot TopicUnreadable TopicNotDirectory FileUnreadable FileNotRegular FileChanged FileNotText ]
+  RoleFault.[ InvalidMetadata InvalidModuleId DuplicateModuleId EmptyContext InvalidTool EmptyCallers InvalidCaller UnresolvedDescription ]
+  StartupRefusal.[ InvalidSelection.RequestFault Unheld.ModuleSelector RecordMissing.RecordFailure RegistryUnavailable.RegistryFailure SourceIntegrity.IntegrityFailure ]
+  SelectorRefusal.[ RegistryUnavailable.RegistryFailure SourceIntegrity.IntegrityFailure ]
   SelectorStanding.[ Held.ModuleIdentity Unheld InvalidSelector Refused.SelectorRefusal ]
   SelectorResolution.{ ModuleSelector SelectorStanding }
   MatchedInput.[ ComposeStartup.MatchedStartupSelection ResolveSelector.ModuleSelector ]

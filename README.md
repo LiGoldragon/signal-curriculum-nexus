@@ -12,7 +12,8 @@ fails when the committed Rust differs.
 
 On the socket, one big-endian u32 length-prefixed rkyv `Input` frame goes
 out and one `Output` frame comes back. The n-th output answers the n-th
-input; `Rejected` is the refusal any input may be answered with.
+input; any input may instead be answered with `Rejected`, which carries a typed
+`Refusal`.
 `ComposeMatchedStartup` asks for the startup as typed parts on this ordinary
 frame, with no offer and no placed socket, and is answered by
 `MatchedStartupComposed` or `Rejected`.
@@ -21,9 +22,8 @@ The `datom` feature derives the datom codec on every type, for a client that
 reads an input from text or writes an output as text. A Nexus builds without
 it.
 
-`tests/published.rs` holds frames recorded from the Curriculum built before
-this contract existed (e3ffb31): each reads as its `Input` or `Output` and
-archives back to the same bytes.
+The frames from Curriculum e3ffb31 under `tests/fixtures/` are historical,
+not compatibility fixtures. Archive round trips use the current contract.
 
 ### Matched Startup (CST1)
 

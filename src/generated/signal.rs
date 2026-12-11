@@ -438,19 +438,255 @@ pub struct MatchedStartupComposition {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum Refusal {
+    Undecodable,
+    MemoryUnavailable,
+    RegistryUnavailable(RegistryFailure),
+    InvalidRequest(RequestFault),
+    UnknownModule(ModuleReference),
+    UnknownRole(RoleSelection),
+    RecordMissing(RecordFailure),
+    SourceIntegrity(IntegrityFailure),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum Setting {
+    ContextLayout,
+    PsycheRepository,
+    MindContext,
+    FieldContext,
+    RefreshProgram,
+    RecordsDirectory,
+    Roles,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct SourcePath(pub String);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct Diagnostic(pub String);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct FrontmatterKey(pub String);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct VisibilityValue(pub String);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum RegistryFailure {
+    Unset(Setting),
+    Unsupported(Setting),
+    InvalidRoles(RoleFault),
+    Unreadable(SourceFailure),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct InvalidSource_Data {
+    pub source_path: SourcePath,
+    pub source_fault: SourceFault,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct UnheldDependency_Data {
+    pub module_identity: ModuleIdentity,
+    pub module_selector: ModuleSelector,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum SourceFailure {
+    InvalidSource(InvalidSource_Data),
+    DuplicateModule(ModuleIdentity),
+    UnheldDependency(UnheldDependency_Data),
+    DependencyCycle(ModuleIdentity),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct SharedSourceFile_Data {
+    pub first_module_selector: ModuleSelector,
+    pub second_module_selector: ModuleSelector,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct MisnamedFile_Data {
+    pub module_selector: ModuleSelector,
+    pub module_file: ModuleFile,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum SourceFault {
+    Unreadable(Diagnostic),
+    RefreshFailed,
+    RefreshUnstartable(Diagnostic),
+    DetachedHead,
+    UnbornBranch,
+    InvalidRevision,
+    OverlappingRoots,
+    DeclarationsNotFile,
+    DeclarationsUnparsable(Diagnostic),
+    DeclarationsUnsupported,
+    NegativeVersion(ReferenceVersion),
+    SharedSourceFile(SharedSourceFile_Data),
+    MisnamedFile(MisnamedFile_Data),
+    Authored(ModuleFault),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct HeldModule_Data {
+    pub module_identity: ModuleIdentity,
+    pub module_fault: ModuleFault,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum IntegrityFailure {
+    HeldModule(HeldModule_Data),
+    Closure(SourceFailure),
+    TooManyModules,
+    SelectorOmitted(ModuleSelector),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum ModuleFault {
+    Unreadable(Diagnostic),
+    SourceChanged,
+    OutsideRoots,
+    Frontmatter(FrontmatterFault),
+    Description(DescriptionFault),
+    Template(TemplateFault),
+    NameMismatch(SourceRelativePath),
+    InvalidMarkdownDescription,
+    SegmentTooLarge,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum FrontmatterFault {
+    Unterminated,
+    EmptyBody,
+    DuplicateVisibility,
+    InvalidVisibility(VisibilityValue),
+    UnsupportedContinuation,
+    UnsupportedSyntax,
+    DuplicateKey,
+    UnsupportedKey(FrontmatterKey),
+    OrphanContinuation,
+    DuplicateDescription,
+    DependenciesNotList,
+    InvalidDependency,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum DescriptionFault {
+    BlockOrCollection,
+    TrailingTokens,
+    UnterminatedEscape,
+    ShortUnicodeEscape,
+    InvalidUnicodeEscape,
+    InvalidUnicodeScalar,
+    UnsupportedEscape,
+    UnterminatedQuote,
+    ContinuedQuote,
+    BlockStyle,
+    BlockHeaderSuffix,
+    BlockHeader,
+    InsufficientIndentation,
+    OverindentedFirstLine,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum TemplateFault {
+    ElseWithoutCondition,
+    DuplicateElse,
+    EndifWithoutCondition,
+    UnsupportedDirective,
+    UnresolvedVariable,
+    Unterminated,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum RequestFault {
+    InvalidCallerFaculty,
+    InvalidReference(ModuleReference),
+    InvalidSelector(ModuleSelector),
+    Duplicate(ModuleSelector),
+    WrongPlacement(ModuleSelector),
+    NothingSelected,
+    NoSpiritOrIntent,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct Flow_Data {
+    pub flow_id: FlowId,
+    pub record_fault: RecordFault,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum RecordFailure {
+    RootUnavailable,
+    Flow(Flow_Data),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum RecordFault {
+    InvalidFlowId,
+    NoFlowDirectory,
+    OutsideRoot,
+    TopicUnreadable,
+    TopicNotDirectory,
+    FileUnreadable,
+    FileNotRegular,
+    FileChanged,
+    FileNotText,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub enum RoleFault {
+    InvalidMetadata,
+    InvalidModuleId,
+    DuplicateModuleId,
+    EmptyContext,
+    InvalidTool,
+    EmptyCallers,
+    InvalidCaller,
+    UnresolvedDescription,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub enum StartupRefusal {
-    InvalidSelection(String),
+    InvalidSelection(RequestFault),
     Unheld(ModuleSelector),
-    RecordMissing(String),
-    RegistryUnavailable(String),
-    SourceIntegrity(String),
+    RecordMissing(RecordFailure),
+    RegistryUnavailable(RegistryFailure),
+    SourceIntegrity(IntegrityFailure),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub enum SelectorRefusal {
-    RegistryUnavailable(String),
-    SourceIntegrity(String),
+    RegistryUnavailable(RegistryFailure),
+    SourceIntegrity(IntegrityFailure),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -507,7 +743,7 @@ pub enum Output {
     StartupComposed(StartupComposition),
     RoleComposed(RoleComposition),
     MatchedStartupComposed(MatchedStartupComposition),
-    Rejected(String),
+    Rejected(Refusal),
 }
 #[rustfmt::skip]
 #[allow(clippy::result_large_err, clippy::ptr_arg, clippy::borrowed_box)]

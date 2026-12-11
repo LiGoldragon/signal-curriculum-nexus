@@ -278,3 +278,27 @@ fn rationale_source_request_round_trips_text_and_signal() {
         input
     );
 }
+
+#[test]
+fn a_refusal_has_datom_vocabulary_instead_of_a_reason_string() {
+    use signal_curriculum_nexus::{Flow_Data, FlowId, RecordFailure, RecordFault, Refusal};
+
+    let text = "Rejected.RecordMissing.Flow.{ predecessor FileNotText }";
+    let reply = Output::Rejected(Refusal::RecordMissing(RecordFailure::Flow(Flow_Data {
+        flow_id: FlowId("predecessor".into()),
+        record_fault: RecordFault::FileNotText,
+    })));
+    assert_eq!(
+        Potential::<Output>::from(text)
+            .actualize(&mut budget())
+            .unwrap(),
+        reply
+    );
+    let written = reply.datomize(vec![]).protosize().textualize();
+    assert_eq!(written, text);
+    assert!(
+        Potential::<Output>::from("Rejected.«record missing: predecessor»")
+            .actualize(&mut budget())
+            .is_err()
+    );
+}
