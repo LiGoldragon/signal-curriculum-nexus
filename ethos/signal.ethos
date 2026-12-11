@@ -17,14 +17,14 @@ Signal
 []
 [ Modules
   ModulesVerbose
-  ResolveSkills.Vector<ModuleIdentity>
-  ResolveSources.Vector<ModuleIdentity>
+  ResolveSkills.⟦ModuleIdentity⟧
+  ResolveSources.⟦ModuleIdentity⟧
   ComposeStartup.StartupSelection
   ComposeRole.RoleSelection ]
-[ Modules.Vector<Module>
-  ModulesVerbose.Vector<ModuleDescription>
-  SkillsResolved.Vector<ModuleIdentity>
-  SourcesResolved.Vector<ResolvedModule>
+[ Modules.⟦Module⟧
+  ModulesVerbose.⟦ModuleDescription⟧
+  SkillsResolved.⟦ModuleIdentity⟧
+  SourcesResolved.⟦ResolvedModule⟧
   StartupComposed.StartupComposition
   RoleComposed.RoleComposition
   Rejected.String ]
@@ -50,8 +50,8 @@ Signal
   FacultyDomain.String
   CallerFaculty.{ FacultyRole FacultyDomain }
   StartupPlacement.[ System User ]
-  SystemModules.Vector<ModuleIdentity>
-  UserModules.Vector<ModuleIdentity>
+  SystemModules.⟦ModuleIdentity⟧
+  UserModules.⟦ModuleIdentity⟧
   FlowId.String
   SystemText.String
   UserText.String
@@ -59,10 +59,10 @@ Signal
   SystemPayloadSha256.String
   UserPayloadSha256.String
   RecordsPayloadSha256.String
-  StartupSelection.{ CallerFaculty Target SystemModules UserModules Vector<FlowId> }
+  StartupSelection.{ CallerFaculty Target SystemModules UserModules ⟦FlowId⟧ }
   ContextProvenance.{ ModuleIdentity RepositoryName SourceRevision SourceRelativePath SourceSha256 BodySha256 RenderedSha256 StartupPlacement Integer }
-  StartupComposition.{ SystemText UserText RecordsText SystemPayloadSha256 UserPayloadSha256 RecordsPayloadSha256 Vector<ContextProvenance> }
-  ResolvedModule.{ ModuleIdentity RepositoryName SourceRevision SourceRoot SourceRelativePath DeclaredPlacement SourceSha256 BodySha256 String Vector<String> }
+  StartupComposition.{ SystemText UserText RecordsText SystemPayloadSha256 UserPayloadSha256 RecordsPayloadSha256 ⟦ContextProvenance⟧ }
+  ResolvedModule.{ ModuleIdentity RepositoryName SourceRevision SourceRoot SourceRelativePath DeclaredPlacement SourceSha256 BodySha256 String ⟦String⟧ }
   RoleName.String
   ModelId.String
   DescriptionText.String
@@ -72,7 +72,7 @@ Signal
   Permission.[ Restricted Unrestricted ]
   Effort.[ Low Medium High Xhigh ]
   Surface.[ ClaudeAgent CodexAgent PiAgent ]
-  RoleTools.[ Inherit Explicit.Vector<String> ]
-  RoleCallers.[ Any Only.Vector<CallerFaculty> ]
+  RoleTools.[ Inherit Explicit.⟦String⟧ ]
+  RoleCallers.[ Any Only.⟦CallerFaculty⟧ ]
   RoleSelection.{ RoleName Surface }
-  RoleComposition.{ RoleName Surface ModelId Effort Permission DescriptionText ContextText RoleTools RoleCallers Vector<ContextProvenance> DescriptionPayloadSha256 ContextPayloadSha256 } ]
+  RoleComposition.{ RoleName Surface ModelId Effort Permission DescriptionText ContextText RoleTools RoleCallers ⟦ContextProvenance⟧ DescriptionPayloadSha256 ContextPayloadSha256 } ]
