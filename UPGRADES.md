@@ -213,3 +213,10 @@ every Nexus implementing it must add that capability to build.
 
 The CST1 offer is the SHA-256 of `ethos/signal.ethos`, and so changes with this
 contract.
+
+## 0.15.2: flat module provenance
+
+The shared Markdown name reader accepts the canonical
+`kind:topic:V.S.R.md` at a source root as well as historical nested paths.
+The filename must name the same concrete identity as the provenance.
+Rendered headings, the Signal schema, and the wire greeting do not change.
