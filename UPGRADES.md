@@ -1,5 +1,12 @@
 # Upgrades
 
+## 0.3.7 — Rationale for Flow's integer cohort
+
+This branch takes the three-string CallerMetaflow and codec/protos pins of
+0.3.1, and appends the Rationale kind exactly as 0.3.2 does. Its raw binary
+requests and replies match Curriculum 0.3.33's 0.3.2 serving contract.
+It does not carry the CallerFaculty layout of the later 0.3 train.
+
 ## 0.1.0
 
 The contract moves out of the Curriculum crate, and out of Flow's copy of
