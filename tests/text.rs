@@ -12,7 +12,7 @@ use signal_curriculum_nexus::{
 
 fn identity() -> ModuleIdentity {
     ModuleIdentity {
-        module_kind: ModuleKind::Spirit,
+        module_kind: ModuleKind("Spirit".into()),
         module_subject: ModuleSubject("core".into()),
         number: Number {
             version: Version(0),
@@ -47,7 +47,7 @@ fn an_input_is_read_from_its_text() {
             .actualize(&mut budget())
             .expect("an input"),
         Input::ResolveSkills(vec![ModuleReference {
-            module_kind: ModuleKind::Spirit,
+            module_kind: ModuleKind("Spirit".into()),
             module_subject: ModuleSubject("core".into()),
             reference_version: ReferenceVersion::Single(Version(0)),
         }])
@@ -62,7 +62,7 @@ fn state_can_be_requested_as_an_on_demand_source() {
     assert_eq!(
         input,
         Input::ResolveSources(vec![ModuleReference {
-            module_kind: ModuleKind::State,
+            module_kind: ModuleKind("State".into()),
             module_subject: ModuleSubject("hosts".into()),
             reference_version: ReferenceVersion::Single(Version(0)),
         }])
@@ -121,7 +121,7 @@ fn listing_records_preserve_concrete_identity_and_authored_file() {
     let explicit_file = ModuleDescription {
         module: Module {
             module_identity: ModuleIdentity {
-                module_kind: ModuleKind::Vision,
+                module_kind: ModuleKind("Vision".into()),
                 module_subject: ModuleSubject("topic".into()),
                 number: Number {
                     version: Version(2),
@@ -167,7 +167,7 @@ fn notion_identity_round_trips_text_and_signal() {
         input
     );
     match input {
-        Input::ResolveSources(modules) => assert_eq!(modules[0].module_kind, ModuleKind::Notion),
+        Input::ResolveSources(modules) => assert_eq!(modules[0].module_kind, ModuleKind("Notion".into())),
         other => panic!("unexpected {other:?}"),
     }
 }
@@ -180,7 +180,7 @@ fn exact_request_round_trips_datom_with_all_components() {
     assert_eq!(
         input,
         Input::ResolveSkills(vec![ModuleReference {
-            module_kind: ModuleKind::Vision,
+            module_kind: ModuleKind("Vision".into()),
             module_subject: ModuleSubject("flow-nexus".into()),
             reference_version: ReferenceVersion::Exact(Number {
                 version: Version(2),
@@ -231,7 +231,7 @@ fn pair_is_a_reference_not_a_declaration_or_result() {
     assert_eq!(
         actual,
         ModuleReference {
-            module_kind: ModuleKind::Vision,
+            module_kind: ModuleKind("Vision".into()),
             module_subject: ModuleSubject("flow-nexus".into()),
             reference_version: ReferenceVersion::Pair(SubversionPrefix {
                 version: Version(2),
@@ -267,7 +267,7 @@ fn rationale_source_request_round_trips_text_and_signal() {
     assert_eq!(
         input,
         Input::ResolveSources(vec![ModuleReference {
-            module_kind: ModuleKind::Rationale,
+            module_kind: ModuleKind("Rationale".into()),
             module_subject: ModuleSubject("representation".into()),
             reference_version: ReferenceVersion::Single(Version(0)),
         }])

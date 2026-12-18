@@ -1,11 +1,11 @@
 //! Names and framing shared by the Markdown producer and its verifier.
-use crate::{ModuleIdentity, ModuleKind, Number, RenderedDescription, SourceRelativePath};
+use crate::{ModuleIdentity, Number, RenderedDescription, SourceRelativePath};
 
 pub const SEGMENT_SEPARATOR: &str = "\n\n";
 
 /// The concrete identity in the spelling of its admitted source name.
 pub struct AuthoredModuleName<'a> {
-    kind: &'static str,
+    kind: &'a str,
     subject: &'a str,
     version_spelling: &'a str,
     number: &'a Number,
@@ -45,19 +45,7 @@ impl<'a> AuthoredModuleName<'a> {
         {
             return None;
         }
-        let kind = match identity.module_kind {
-            ModuleKind::Spirit => "Spirit",
-            ModuleKind::Intent => "Intent",
-            ModuleKind::Vision => "Vision",
-            ModuleKind::Knowledge => "Knowledge",
-            ModuleKind::Inquiry => "Inquiry",
-            ModuleKind::Compensation => "Compensation",
-            ModuleKind::Role => "Role",
-            ModuleKind::Raw => "Raw",
-            ModuleKind::Notion => "Notion",
-            ModuleKind::State => "State",
-            ModuleKind::Rationale => "Rationale",
-        };
+        let kind = identity.module_kind.0.as_str();
         let point = format!("{version}.{subversion}.{revision}");
         let version_spelling = if let Some((file_kind, rest)) = stem.split_once(':') {
             let (file_subject, file_version) = rest.split_once(':')?;

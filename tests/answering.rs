@@ -14,7 +14,7 @@ struct Echo;
 
 fn identity() -> ModuleIdentity {
     ModuleIdentity {
-        module_kind: ModuleKind::Spirit,
+        module_kind: ModuleKind("Spirit".into()),
         module_subject: ModuleSubject("core".into()),
         number: Number {
             version: Version(0),
@@ -26,7 +26,7 @@ fn identity() -> ModuleIdentity {
 
 fn reference() -> ModuleReference {
     ModuleReference {
-        module_kind: ModuleKind::Spirit,
+        module_kind: ModuleKind("Spirit".into()),
         module_subject: ModuleSubject("core".into()),
         reference_version: ReferenceVersion::Single(Version(0)),
     }

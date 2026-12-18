@@ -18,16 +18,16 @@ use signal_curriculum_nexus::{
 fn identity(text: &str) -> ModuleIdentity {
     let mut parts = text.split(':');
     let module_kind = match parts.next().unwrap() {
-        "spirit" => ModuleKind::Spirit,
-        "intent" => ModuleKind::Intent,
-        "vision" => ModuleKind::Vision,
-        "knowledge" => ModuleKind::Knowledge,
-        "inquiry" => ModuleKind::Inquiry,
-        "compensation" => ModuleKind::Compensation,
-        "role" => ModuleKind::Role,
-        "raw" => ModuleKind::Raw,
-        "notion" => ModuleKind::Notion,
-        "state" => ModuleKind::State,
+        "spirit" => ModuleKind("Spirit".into()),
+        "intent" => ModuleKind("Intent".into()),
+        "vision" => ModuleKind("Vision".into()),
+        "knowledge" => ModuleKind("Knowledge".into()),
+        "inquiry" => ModuleKind("Inquiry".into()),
+        "compensation" => ModuleKind("Compensation".into()),
+        "role" => ModuleKind("Role".into()),
+        "raw" => ModuleKind("Raw".into()),
+        "notion" => ModuleKind("Notion".into()),
+        "state" => ModuleKind("State".into()),
         _ => panic!(),
     };
     let module_subject = ModuleSubject(parts.next().unwrap().into());
@@ -45,7 +45,7 @@ fn identity(text: &str) -> ModuleIdentity {
 
 fn exact_identity() -> ModuleIdentity {
     ModuleIdentity {
-        module_kind: ModuleKind::Vision,
+        module_kind: ModuleKind("Vision".into()),
         module_subject: ModuleSubject("flow-nexus".into()),
         number: Number {
             version: Version(2),
@@ -65,7 +65,7 @@ fn reference(identity: ModuleIdentity) -> ModuleReference {
 
 fn pair() -> ModuleReference {
     ModuleReference {
-        module_kind: ModuleKind::Vision,
+        module_kind: ModuleKind("Vision".into()),
         module_subject: ModuleSubject("flow-nexus".into()),
         reference_version: ReferenceVersion::Pair(SubversionPrefix {
             version: Version(2),
@@ -105,7 +105,7 @@ fn inputs() -> Vec<Input> {
         Input::Modules,
         Input::ModulesVerbose,
         Input::ResolveSkills(vec![ModuleReference {
-            module_kind: ModuleKind::Spirit,
+            module_kind: ModuleKind("Spirit".into()),
             module_subject: ModuleSubject("core".into()),
             reference_version: ReferenceVersion::Single(Version(0)),
         }]),

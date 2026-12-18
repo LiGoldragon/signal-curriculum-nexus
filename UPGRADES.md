@@ -220,3 +220,9 @@ The shared Markdown name reader accepts the canonical
 `kind:topic:V.S.R.md` at a source root as well as historical nested paths.
 The filename must name the same concrete identity as the provenance.
 Rendered headings, the Signal schema, and the wire greeting do not change.
+
+## 0.15.3
+
+ModuleKind is the authored kind name, a string. Existing Datom names
+remain unchanged. Rebuild binary peers with this contract together;
+the archived enum and string are not interchangeable.
