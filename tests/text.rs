@@ -167,7 +167,9 @@ fn notion_identity_round_trips_text_and_signal() {
         input
     );
     match input {
-        Input::ResolveSources(modules) => assert_eq!(modules[0].module_kind, ModuleKind("Notion".into())),
+        Input::ResolveSources(modules) => {
+            assert_eq!(modules[0].module_kind, ModuleKind("Notion".into()))
+        }
         other => panic!("unexpected {other:?}"),
     }
 }
