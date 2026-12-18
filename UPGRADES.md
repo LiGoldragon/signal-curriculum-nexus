@@ -221,8 +221,18 @@ The shared Markdown name reader accepts the canonical
 The filename must name the same concrete identity as the provenance.
 Rendered headings, the Signal schema, and the wire greeting do not change.
 
-## 0.15.3
+## 0.16.0: module kinds as names
 
-ModuleKind is the authored kind name, a string. Existing Datom names
-remain unchanged. Rebuild binary peers with this contract together;
-the archived enum and string are not interchangeable.
+ModuleKind is the authored kind name, a string, checked by Curriculum
+against the kind table it is configured with; no enum of kinds is left
+in the contract. Existing Datom names remain unchanged. Rebuild binary
+peers with this contract together; the archived enum and string are not
+interchangeable.
+
+`RequestFault.NoSpiritOrIntent` becomes `RequestFault.NoSystemModule`:
+a startup is refused when none of its modules is placed in the system
+prompt, whichever kinds the table places there. Its discriminant is
+unchanged; a client matching the Datom name matches the new one.
+
+The 0.15.3 build of branch 3cah-0c7a93 carried the first paragraph alone
+and was never released.

@@ -908,7 +908,7 @@ pub enum RequestFault {
     Duplicate(ModuleSelector),
     WrongPlacement(ModuleSelector),
     NothingSelected,
-    NoSpiritOrIntent,
+    NoSystemModule,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]

@@ -124,7 +124,7 @@ Signal
   FrontmatterFault.[ Unterminated EmptyBody DuplicateVisibility InvalidVisibility.VisibilityValue UnsupportedContinuation UnsupportedSyntax DuplicateKey UnsupportedKey.FrontmatterKey OrphanContinuation DuplicateDescription DependenciesNotList InvalidDependency ]
   DescriptionFault.[ BlockOrCollection TrailingTokens UnterminatedEscape ShortUnicodeEscape InvalidUnicodeEscape InvalidUnicodeScalar UnsupportedEscape UnterminatedQuote ContinuedQuote BlockStyle BlockHeaderSuffix BlockHeader InsufficientIndentation OverindentedFirstLine ]
   TemplateFault.[ ElseWithoutCondition DuplicateElse EndifWithoutCondition UnsupportedDirective UnresolvedVariable Unterminated ]
-  RequestFault.[ InvalidCallerFaculty InvalidReference.ModuleReference InvalidSelector.ModuleSelector Duplicate.ModuleSelector WrongPlacement.ModuleSelector NothingSelected NoSpiritOrIntent ]
+  RequestFault.[ InvalidCallerFaculty InvalidReference.ModuleReference InvalidSelector.ModuleSelector Duplicate.ModuleSelector WrongPlacement.ModuleSelector NothingSelected NoSystemModule ]
   RecordFailure.[ RootUnavailable Flow.{ FlowId RecordFault } ]
   RecordFault.[ InvalidFlowId NoFlowDirectory OutsideRoot TopicUnreadable TopicNotDirectory FileUnreadable FileNotRegular FileChanged FileNotText ]
   RoleFault.[ InvalidMetadata InvalidModuleId DuplicateModuleId EmptyContext InvalidTool EmptyCallers InvalidCaller UnresolvedDescription ] ]
