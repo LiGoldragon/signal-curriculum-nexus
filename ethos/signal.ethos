@@ -116,7 +116,8 @@ Signal
   SystemParts.⟦ NativePart ⟧
   UserParts.⟦ NativePart ⟧
   MatchedStartupComposition.{ MatchedStartupSelection SystemParts UserParts ⟦ SelectorMapping ⟧ RecordsText SystemPayloadSha256 UserPayloadSha256 RecordsPayloadSha256 }
-  Refusal.[ RegistryUnavailable.RegistryFailure InvalidRequest.RequestFault UnknownModule.ModuleReference UnknownRole.RoleSelection Unheld.{ RoleSelection WorkRole } Unrunnable.{ RoleSelection ModelName } RecordMissing.RecordFailure SourceIntegrity.IntegrityFailure ]
+  Refusal.[ RegistryUnavailable.RegistryFailure InvalidRequest.RequestFault UnknownModule.ModuleReference UnknownRole.RoleSelection Unheld.{ RoleSelection WorkRole } Unrunnable.{ RoleSelection ModelName } RecordMissing.RecordFailure SourceIntegrity.IntegrityFailure EditionSelection.EditionSelectionFailure ]
+  EditionSelectionFailure.[ UneditionedModule.ModuleReference ConflictingEditions.ModuleReference ]
   SourcePath.String
   Diagnostic.String
   FrontmatterKey.String

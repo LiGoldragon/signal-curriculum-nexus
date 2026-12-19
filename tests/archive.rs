@@ -249,6 +249,16 @@ fn outputs() -> Vec<Output> {
             ModuleSelector("vision:example".into()),
         ))),
         Output::Rejected(Refusal::UnknownModule(reference(exact_identity()))),
+        Output::Rejected(Refusal::EditionSelection(
+            signal_curriculum_nexus::EditionSelectionFailure::UneditionedModule(reference(
+                exact_identity(),
+            )),
+        )),
+        Output::Rejected(Refusal::EditionSelection(
+            signal_curriculum_nexus::EditionSelectionFailure::ConflictingEditions(reference(
+                exact_identity(),
+            )),
+        )),
         Output::Rejected(Refusal::UnknownRole(RoleSelection {
             role_name: RoleName("unlisted".into()),
             surface: Surface::CodexAgent,

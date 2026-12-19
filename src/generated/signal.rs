@@ -730,6 +730,17 @@ pub enum Refusal {
     Unrunnable(Unrunnable_Data),
     RecordMissing(RecordFailure),
     SourceIntegrity(IntegrityFailure),
+    EditionSelection(EditionSelectionFailure),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum EditionSelectionFailure {
+    UneditionedModule(ModuleReference),
+    ConflictingEditions(ModuleReference),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]

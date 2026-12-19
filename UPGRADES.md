@@ -1,5 +1,14 @@
 # Upgrades
 
+## 0.19.0 — typed edition selection refusals
+
+`EditionSelection.UneditionedModule` names the selected reference that
+only an uneditioned module can satisfy for an editioned startup.
+`EditionSelection.ConflictingEditions` names a reference that more than
+one Main edition can satisfy for a caller with no edition. Both refusals
+also apply inside dependency closure. Match the daemon and caller at the
+new greeting; the qualified 0.16.0 pair does not move.
+
 ## 0.18.0 — edition in a module's identity
 
 A concrete module identity includes an optional `Edition.{ Project Ordinal
@@ -8,9 +17,21 @@ it is not assigned an edition. Typed readers can tell apart editions of one
 module at the same number. Existing module-reference text is unchanged.
 Ordinary and matched startup carry one optional edition for the thread,
 not an edition repeated on every selector.
+`RegistryUnavailable.EditionMainBranchUnavailable` says no Main-branch
+name was configured for scoped selection.
 The Signal greeting and the returned identity archives change; use a paired
 daemon and caller. This is not a change to the currently qualified 0.16.0
 contract.
+
+Versions 0.17.0 and 0.17.1 were published on the sibling
+`notion-emission-digest-3cah` line. 0.18.0 starts from 0.16.0 and does not
+include those changes; the skipped number keeps the two lines distinct.
+
+## 0.16.0 — configured module kinds
+
+`ModuleKind` holds the declared name rather than an enum discriminant,
+and the startup fault for no System module is `NoSystemModule`. Use the
+matching daemon and caller; the ordinary greeting and archives change.
 
 ## 0.15.1 — dependency revision
 
