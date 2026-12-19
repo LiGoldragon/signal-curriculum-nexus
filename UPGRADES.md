@@ -1,5 +1,31 @@
 # Upgrades
 
+## 0.16.0 — on Signal 18.0.0 and Ethos Zero 52.0.1
+
+The contract takes signal 18.0.0 (1ba7c85), nexus 0.18.0 (b066d9d) for
+`Unobserved`, translator 0.14.0 (6c878ba) as `shared-translator`,
+translator-contract 0.7.0 (ff0629a), datom-codec 0.41.0 (f95ddde) and the
+generator ethos-zero 52.0.1 (ffd49c2); protos stays at 0.37.0 (e1d7e966).
+`src/generated/signal.rs` is regenerated at ethos-zero 52.0.1 from the
+unchanged `ethos/signal.ethos`: every generated type now bears
+`::signal::Contracted`, and `Input` bears `::signal::Greeting`.
+
+- **Breaking, on the wire:** the greeting changes, `-5275047450217114094`
+  to `3861500141987069675`. Use the client built with the daemon.
+- **Breaking, in Rust:** the hand-written `impl signal::Contracted for Input`
+  is gone, since the generated impl replaces it; so are
+  `Input::CONTRACT_SOURCE` and `Input::contract_digest()`. The greeting is
+  `<Input as signal::Greeting>::GREETING`, and the authored source is still
+  `ETHOS`. `Input` and `Output` each bear their own `CONTRACT_DIGEST`.
+- `build.rs` compares `generated.rust`, which ethos-zero's `generate()` returns
+  since 41.
+- No type changes shape; the archive layout is unchanged.
+
+To upgrade: repin this contract with signal 18.0.0, nexus b066d9d and
+translator 6c878ba / ff0629a together, read the greeting through `Greeting`,
+and take the daemon and its clients from this release.
+
+
 ## 0.15.1 — dependency revision
 
 The public contract takes `Unobserved` from nexus `aaf1949` and the
