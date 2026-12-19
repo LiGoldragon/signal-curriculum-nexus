@@ -1,5 +1,13 @@
 # Upgrades
 
+## Superseded: do not pin this branch's tip
+
+This branch, `notion-emission-digest`, ends at 0.16.0 (`b9358f5`), the repin of the contract's main line. **It is superseded, and no consumer should pin it.** Curriculum and Flow are on the 3cah line: configured module-kind names, `NoSystemModule` and `LegacyHarnessVisibility`, from the unmerged branch `3cah-0c7a93`. That line's repin is on branch **`notion-emission-digest-3cah`**: 0.17.0 (`2ef81e6`), then 0.17.1 (`9dab94f`). Pin that branch.
+
+This tip greets with 3861500141987069675, which Curriculum 0.4.16 refuses. The 3cah line greets with -1305716095855699233.
+
+Three commits are numbered 0.16.0: `ef2f3ac` (3cah, on signal 13), `b9358f5` (this tip) and `91e62b7`.
+
 ## 0.16.0 — on Signal 18.0.0 and Ethos Zero 52.0.1
 
 The contract takes signal 18.0.0 (1ba7c85), nexus 0.18.0 (b066d9d) for
