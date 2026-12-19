@@ -1,5 +1,18 @@
 # Upgrades
 
+## 0.17.1 — the docs tell the Signal 18 account
+
+The README, the `src/lib.rs` comment, the `ethos/signal.ethos` header comment
+and `tests/contracted.rs` still said `Input` implements `signal::Contracted`
+with the Ethos as its `CONTRACT_SOURCE`, greeting with the file's digest. That
+went with 0.17.0. They now say what holds at signal 18: every generated type
+bears `::signal::Contracted` with its own `CONTRACT_DIGEST`, and the greeting
+is `::signal::Greeting` on `Input`, `Input`'s digest composed with `Output`'s.
+
+Nothing breaks and no type changes. The greeting is unchanged,
+`-1305716095855699233` before and after; `tests/contracted.rs` now pins it.
+Pins are unchanged. No action to upgrade.
+
 ## 0.17.0 — the 3cah line on Signal 18.0.0 (S18) and Ethos Zero 52.0.1 (E)
 
 This is the 3cah line (branch `3cah-0c7a93`: the ModuleKind names in signal

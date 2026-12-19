@@ -10,9 +10,11 @@ carry, the `Answering` capabilities a Nexus implements, one per input, and
 `input.answer(&nexus)`. `build.rs` regenerates the file at every build and
 fails when the committed Rust differs.
 
-A connection greets with the digest of `ethos/signal.ethos`: the crate
-implements `signal::Contracted` on `Input` with that source as its
-`CONTRACT_SOURCE`, and `ETHOS` holds it. The n-th output answers the n-th
+Every generated type bears `::signal::Contracted`, with its own
+`CONTRACT_DIGEST`: the digest of its declaration as it prints, composed with
+the digests of the types it names. A connection greets with `Input`'s
+`::signal::Greeting`, generated with it: `Input`'s digest composed with
+`Output`'s. `ETHOS` holds the authored source. The n-th output answers the n-th
 input; any input may instead be answered with `Rejected`, which carries a typed
 `Refusal`. A frame that does not restore itself is answered by the serving
 Nexus before it reaches Curriculum, so `Refusal` has no case for it.
