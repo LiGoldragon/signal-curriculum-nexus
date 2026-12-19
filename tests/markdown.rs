@@ -6,6 +6,7 @@ use signal_curriculum_nexus::{
 
 fn identity(subversion: i64) -> ModuleIdentity {
     ModuleIdentity {
+        edition_option: None,
         module_kind: ModuleKind("Vision".into()),
         module_subject: ModuleSubject("example".into()),
         number: Number {
@@ -48,6 +49,7 @@ fn the_same_numeric_point_names_distinct_authored_spellings() {
 #[test]
 fn the_title_holds_three_numbers_without_a_number_wrapper() {
     let point = ModuleIdentity {
+        edition_option: None,
         module_kind: ModuleKind("Knowledge".into()),
         module_subject: ModuleSubject("example".into()),
         number: Number {

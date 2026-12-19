@@ -12,6 +12,7 @@ use signal_curriculum_nexus::{
 
 fn identity() -> ModuleIdentity {
     ModuleIdentity {
+        edition_option: None,
         module_kind: ModuleKind("Spirit".into()),
         module_subject: ModuleSubject("core".into()),
         number: Number {
@@ -28,6 +29,34 @@ fn budget() -> Budget {
         reader: ReaderBudget::try_from(1_048_576).expect("a constant reader budget"),
         depth: 0,
         maximum_depth: 1024,
+    }
+}
+
+#[test]
+fn module_identity_text_keeps_the_numeric_version_beside_the_optional_edition() {
+    let none = "{ Notion edition { 0 4 0 } None }";
+    let present = "{ Notion edition { 0 4 0 } Some.{ Ethos Second Next } }";
+    let read = |text: &str| {
+        Potential::<ModuleIdentity>::from(text)
+            .actualize(&mut budget())
+            .unwrap()
+    };
+    let legacy = read(none);
+    let edited = read(present);
+    assert_eq!(legacy.number, edited.number);
+    assert_eq!(legacy.module_kind, edited.module_kind);
+    assert_eq!(legacy.module_subject, edited.module_subject);
+    assert!(legacy.edition_option.is_none());
+    assert_eq!(
+        edited.edition_option.as_ref().unwrap().ordinal,
+        signal_curriculum_nexus::Ordinal::Second
+    );
+    assert_ne!(legacy, edited);
+    for actual in [legacy, edited] {
+        assert_eq!(
+            read(&actual.datomize(vec![]).protosize().textualize()),
+            actual
+        );
     }
 }
 
@@ -121,6 +150,7 @@ fn listing_records_preserve_concrete_identity_and_authored_file() {
     let explicit_file = ModuleDescription {
         module: Module {
             module_identity: ModuleIdentity {
+                edition_option: None,
                 module_kind: ModuleKind("Vision".into()),
                 module_subject: ModuleSubject("topic".into()),
                 number: Number {

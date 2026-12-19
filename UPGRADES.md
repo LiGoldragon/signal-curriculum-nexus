@@ -1,5 +1,17 @@
 # Upgrades
 
+## 0.18.0 — edition in a module's identity
+
+A concrete module identity includes an optional `Edition.{ Project Ordinal
+BranchName }` after its numeric version. An uneditioned module has `None`;
+it is not assigned an edition. Typed readers can tell apart editions of one
+module at the same number. Existing module-reference text is unchanged.
+Ordinary and matched startup carry one optional edition for the thread,
+not an edition repeated on every selector.
+The Signal greeting and the returned identity archives change; use a paired
+daemon and caller. This is not a change to the currently qualified 0.16.0
+contract.
+
 ## 0.15.1 — dependency revision
 
 The public contract takes `Unobserved` from nexus `aaf1949` and the

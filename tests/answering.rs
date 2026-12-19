@@ -14,6 +14,7 @@ struct Echo;
 
 fn identity() -> ModuleIdentity {
     ModuleIdentity {
+        edition_option: None,
         module_kind: ModuleKind("Spirit".into()),
         module_subject: ModuleSubject("core".into()),
         number: Number {
@@ -127,6 +128,7 @@ fn a_refusal_is_answered_whole() {
 fn a_matched_startup_lands_on_its_own_capability_on_the_ordinary_wire() {
     assert_eq!(
         Input::ComposeMatchedStartup(MatchedStartupSelection {
+            edition_option: None,
             caller_faculty: CallerFaculty {
                 faculty_role: signal_curriculum_nexus::FacultyRole("Code".into()),
                 faculty_domain: signal_curriculum_nexus::FacultyDomain("ContextModules".into()),

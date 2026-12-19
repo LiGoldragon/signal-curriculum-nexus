@@ -33,6 +33,7 @@ fn identity(text: &str) -> ModuleIdentity {
     let module_subject = ModuleSubject(parts.next().unwrap().into());
     let version = Version(parts.next().unwrap().parse().unwrap());
     ModuleIdentity {
+        edition_option: None,
         module_kind,
         module_subject,
         number: Number {
@@ -45,6 +46,7 @@ fn identity(text: &str) -> ModuleIdentity {
 
 fn exact_identity() -> ModuleIdentity {
     ModuleIdentity {
+        edition_option: None,
         module_kind: ModuleKind("Vision".into()),
         module_subject: ModuleSubject("flow-nexus".into()),
         number: Number {
@@ -53,6 +55,40 @@ fn exact_identity() -> ModuleIdentity {
             revision: Revision(5),
         },
     }
+}
+
+#[test]
+fn an_uneditioned_identity_and_each_edition_survive_the_same_archive() {
+    use signal_curriculum_nexus::{BranchName, Edition, Ordinal, Project};
+
+    let legacy = exact_identity();
+    let in_edition = |ordinal, branch: &str| ModuleIdentity {
+        edition_option: Some(Edition {
+            project: Project("Ethos".into()),
+            ordinal,
+            branch_name: BranchName(branch.into()),
+        }),
+        ..legacy.clone()
+    };
+    let modules = vec![
+        legacy.clone(),
+        in_edition(Ordinal::First, "Main"),
+        in_edition(Ordinal::Second, "Main"),
+        in_edition(Ordinal::Second, "Next"),
+    ];
+    assert_eq!(
+        modules
+            .iter()
+            .collect::<std::collections::HashSet<_>>()
+            .len(),
+        modules.len()
+    );
+    let output = Output::SkillsResolved(modules);
+    let frame = rkyv::to_bytes::<rkyv::rancor::Error>(&output).unwrap();
+    assert_eq!(
+        rkyv::from_bytes::<Output, rkyv::rancor::Error>(&frame).unwrap(),
+        output
+    );
 }
 
 fn reference(identity: ModuleIdentity) -> ModuleReference {
@@ -118,6 +154,7 @@ fn inputs() -> Vec<Input> {
             pair(),
         ]),
         Input::ComposeStartup(StartupSelection {
+            edition_option: None,
             caller_faculty: caller(),
             target: Target::Codex,
             system_modules: SystemModules(vec![reference(identity("spirit:core:0"))]),
@@ -133,6 +170,7 @@ fn inputs() -> Vec<Input> {
             surface: Surface::PiAgent,
         }),
         Input::ComposeMatchedStartup(MatchedStartupSelection {
+            edition_option: None,
             caller_faculty: caller(),
             target: Target::Claude,
             declared_selector_vector: vec![DeclaredSelector {
