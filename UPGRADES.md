@@ -1,5 +1,12 @@
 # Upgrades
 
+## 0.20.0 — Main-branch absence is reported only through Meta readiness
+
+The ordinary contract drops `RegistryUnavailable.EditionMainBranchUnavailable`.
+Curriculum does not publish the public socket while the required setting is
+missing. The ordinary greeting changes; use the matching ikue caller and
+daemon, not a 0.19.0 peer. This release does not change Matrix settings.
+
 ## 0.19.0 — typed edition selection refusals
 
 `EditionSelection.UneditionedModule` names the selected reference that

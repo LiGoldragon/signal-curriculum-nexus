@@ -122,7 +122,7 @@ Signal
   Diagnostic.String
   FrontmatterKey.String
   VisibilityValue.String
-  RegistryFailure.[ InvalidRoles.RoleFault Unreadable.SourceFailure RolesUndeclared EditionMainBranchUnavailable ]
+  RegistryFailure.[ InvalidRoles.RoleFault Unreadable.SourceFailure RolesUndeclared ]
   SourceFailure.[ InvalidSource.{ SourcePath SourceFault } DuplicateModule.ModuleIdentity UnheldDependency.{ ModuleIdentity ModuleSelector } DependencyCycle.ModuleIdentity ]
   SourceFault.[ Unreadable.Diagnostic RefreshFailed RefreshUnstartable.Diagnostic RefreshUnobserved.Unobserved DetachedHead UnbornBranch InvalidRevision OverlappingRoots DeclarationsNotFile DeclarationsUnparsable.Diagnostic DeclarationsUnsupported NegativeVersion.ReferenceVersion SharedSourceFile.{ ModuleSelector ModuleSelector } MisnamedFile.{ ModuleSelector ModuleFile } Authored.ModuleFault ]
   IntegrityFailure.[ HeldModule.{ ModuleIdentity ModuleFault } Closure.SourceFailure TooManyModules SelectorOmitted.ModuleSelector ]

@@ -780,7 +780,6 @@ pub enum RegistryFailure {
     InvalidRoles(RoleFault),
     Unreadable(SourceFailure),
     RolesUndeclared,
-    EditionMainBranchUnavailable,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
