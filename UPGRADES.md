@@ -1,6 +1,6 @@
 # Upgrades
 
-## 0.18.0 — the active wire for Flow next on the new Ethos
+## 0.21.0 — the active wire for Flow next on the new Ethos
 
 This branch is a compatibility prerequisite, not an upgrade of serving
 Curriculum. The authored file equals the one the running Curriculum speaks.

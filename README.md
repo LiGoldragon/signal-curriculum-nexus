@@ -10,7 +10,7 @@ carry, the `Answering` capabilities a Nexus implements, one per input, and
 `input.answer(&nexus)`. `build.rs` regenerates the file at every build and
 fails when the committed Rust differs.
 
-A connection on Signal 16 greets with the generated `DIGEST`. A Curriculum on
+A connection on Signal 20 greets with the generated `DIGEST`. A Curriculum on
 Signal 13 greets with the digest of the text of `ethos/signal.ethos`, which
 `ETHOS` holds. The n-th output answers the n-th
 input; any input may instead be answered with `Rejected`, which carries a typed
