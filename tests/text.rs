@@ -285,8 +285,8 @@ fn rationale_source_request_round_trips_text_and_signal() {
 fn a_refusal_has_datom_vocabulary_instead_of_a_reason_string() {
     use signal_curriculum_nexus::{Flow_Data, FlowId, RecordFailure, RecordFault, Refusal};
 
-    let text = "Rejected.RecordMissing.Flow.{ predecessor FileNotText }";
-    let reply = Output::Rejected(Refusal::RecordMissing(RecordFailure::Flow(Flow_Data {
+    let text = "Rejected.RecordFailure.Flow.{ predecessor FileNotText }";
+    let reply = Output::Rejected(Refusal::RecordFailure(RecordFailure::Flow(Flow_Data {
         flow_id: FlowId("predecessor".into()),
         record_fault: RecordFault::FileNotText,
     })));
@@ -309,10 +309,8 @@ fn a_refusal_has_datom_vocabulary_instead_of_a_reason_string() {
 fn undeclared_roles_are_a_registry_refusal_in_text() {
     use signal_curriculum_nexus::{Refusal, RegistryFailure};
 
-    let text = "Rejected.RegistryUnavailable.RolesUndeclared";
-    let reply = Output::Rejected(Refusal::RegistryUnavailable(
-        RegistryFailure::RolesUndeclared,
-    ));
+    let text = "Rejected.RegistryFailure.RolesUndeclared";
+    let reply = Output::Rejected(Refusal::RegistryFailure(RegistryFailure::RolesUndeclared));
     assert_eq!(
         Potential::<Output>::from(text)
             .actualize(&mut budget())

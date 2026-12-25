@@ -64,7 +64,7 @@ impl Answering for Echo {
         &self,
         _startup_selection: &StartupSelection,
     ) -> Result<StartupComposition, Output> {
-        Err(Output::Rejected(Refusal::InvalidRequest(
+        Err(Output::Rejected(Refusal::RequestFault(
             RequestFault::NothingSelected,
         )))
     }
@@ -79,7 +79,7 @@ impl Answering for Echo {
         &self,
         matched_startup_selection: &MatchedStartupSelection,
     ) -> Result<MatchedStartupComposition, Output> {
-        Err(Output::Rejected(Refusal::InvalidRequest(
+        Err(Output::Rejected(Refusal::RequestFault(
             RequestFault::WrongPlacement(
                 matched_startup_selection.declared_selector_vector[0]
                     .module_selector
@@ -139,7 +139,7 @@ fn a_matched_startup_lands_on_its_own_capability_on_the_ordinary_wire() {
             flow_id_vector: Vec::new(),
         })
         .answer(&Echo),
-        Output::Rejected(Refusal::InvalidRequest(RequestFault::WrongPlacement(
+        Output::Rejected(Refusal::RequestFault(RequestFault::WrongPlacement(
             ModuleSelector("spirit:core:0".into())
         )))
     );

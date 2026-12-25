@@ -63,7 +63,7 @@ Signal
   SegmentByteLength.Integer
   SegmentSha256.String
   MarkdownSegment.{ Option<RenderedDescription> SegmentByteLength SegmentSha256 }
-  ContextRendering.[ SeparateDescription Markdown.MarkdownSegment ]
+  ContextRendering.[ SeparateDescription MarkdownSegment ]
   Target.[ Claude Codex Pi OpenCode ]
   ; Flow supplies the admitted faculty's role and domain words.
   FacultyRole.String
@@ -111,16 +111,16 @@ Signal
   SystemParts.⟦ NativePart ⟧
   UserParts.⟦ NativePart ⟧
   MatchedStartupComposition.{ MatchedStartupSelection SystemParts UserParts ⟦ SelectorMapping ⟧ RecordsText SystemPayloadSha256 UserPayloadSha256 RecordsPayloadSha256 }
-  Refusal.[ RegistryUnavailable.RegistryFailure InvalidRequest.RequestFault UnknownModule.ModuleReference UnknownRole.RoleSelection Unheld.{ RoleSelection WorkRole } Unrunnable.{ RoleSelection ModelName } RecordMissing.RecordFailure SourceIntegrity.IntegrityFailure ]
+  Refusal.[ RegistryFailure RequestFault UnknownModule.ModuleReference UnknownRole.RoleSelection Unheld.{ RoleSelection WorkRole } Unrunnable.{ RoleSelection ModelName } RecordFailure IntegrityFailure ]
   SourcePath.String
   Diagnostic.String
   FrontmatterKey.String
   VisibilityValue.String
-  RegistryFailure.[ InvalidRoles.RoleFault Unreadable.SourceFailure RolesUndeclared ]
+  RegistryFailure.[ RoleFault SourceFailure RolesUndeclared ]
   SourceFailure.[ InvalidSource.{ SourcePath SourceFault } DuplicateModule.ModuleIdentity UnheldDependency.{ ModuleIdentity ModuleSelector } DependencyCycle.ModuleIdentity ]
-  SourceFault.[ Unreadable.Diagnostic RefreshFailed RefreshUnstartable.Diagnostic RefreshUnobserved.Unobserved DetachedHead UnbornBranch InvalidRevision OverlappingRoots DeclarationsNotFile DeclarationsUnparsable.Diagnostic DeclarationsUnsupported NegativeVersion.ReferenceVersion SharedSourceFile.{ ModuleSelector ModuleSelector } MisnamedFile.{ ModuleSelector ModuleFile } Authored.ModuleFault ]
-  IntegrityFailure.[ HeldModule.{ ModuleIdentity ModuleFault } Closure.SourceFailure TooManyModules SelectorOmitted.ModuleSelector ]
-  ModuleFault.[ Unreadable.Diagnostic SourceChanged OutsideRoots Frontmatter.FrontmatterFault Description.DescriptionFault Template.TemplateFault NameMismatch.SourceRelativePath InvalidMarkdownDescription SegmentTooLarge ]
+  SourceFault.[ Unreadable.Diagnostic RefreshFailed RefreshUnstartable.Diagnostic RefreshUnobserved.Unobserved DetachedHead UnbornBranch InvalidRevision OverlappingRoots DeclarationsNotFile DeclarationsUnparsable.Diagnostic DeclarationsUnsupported NegativeVersion.ReferenceVersion SharedSourceFile.{ ModuleSelector ModuleSelector } MisnamedFile.{ ModuleSelector ModuleFile } ModuleFault ]
+  IntegrityFailure.[ HeldModule.{ ModuleIdentity ModuleFault } SourceFailure TooManyModules SelectorOmitted.ModuleSelector ]
+  ModuleFault.[ Unreadable.Diagnostic SourceChanged OutsideRoots FrontmatterFault DescriptionFault TemplateFault NameMismatch.SourceRelativePath InvalidMarkdownDescription SegmentTooLarge ]
   FrontmatterFault.[ Unterminated EmptyBody DuplicateVisibility InvalidVisibility.VisibilityValue UnsupportedContinuation UnsupportedSyntax DuplicateKey UnsupportedKey.FrontmatterKey OrphanContinuation DuplicateDescription DependenciesNotList InvalidDependency ]
   DescriptionFault.[ BlockOrCollection TrailingTokens UnterminatedEscape ShortUnicodeEscape InvalidUnicodeEscape InvalidUnicodeScalar UnsupportedEscape UnterminatedQuote ContinuedQuote BlockStyle BlockHeaderSuffix BlockHeader InsufficientIndentation OverindentedFirstLine ]
   TemplateFault.[ ElseWithoutCondition DuplicateElse EndifWithoutCondition UnsupportedDirective UnresolvedVariable Unterminated ]

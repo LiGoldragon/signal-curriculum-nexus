@@ -13,8 +13,6 @@ fn a_call_is_carried_as_read_and_an_answer_as_it_came() {
         user_id: UserId(23),
     };
     assert_eq!(Input::enveloped(caller, Input::Modules), Input::Modules);
-    let refused = Output::Rejected(Refusal::RegistryUnavailable(
-        RegistryFailure::RolesUndeclared,
-    ));
+    let refused = Output::Rejected(Refusal::RegistryFailure(RegistryFailure::RolesUndeclared));
     assert_eq!(Output::answered(refused.clone()), Ok(refused));
 }

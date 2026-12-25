@@ -236,3 +236,10 @@ unchanged; a client matching the Datom name matches the new one.
 
 The 0.15.3 build of branch 3cah-0c7a93 carried the first paragraph alone
 and was never released.
+
+## 0.22.0 — Curriculum ordinary Signal at the Flow turnover
+
+The existing ModuleKind text and NoSystemModule are those of Curriculum 0.5.4.
+The rendering and fault variant heads now name their carried types. Deploy this
+contract, its meta contract, the matching Curriculum and the new Flow together.
+This is not the unchanged live-compatibility greeting used by Flow 1.3.0 at next.

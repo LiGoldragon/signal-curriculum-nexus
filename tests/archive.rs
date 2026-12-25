@@ -92,7 +92,7 @@ fn provenance() -> ContextProvenance {
         rendered_sha256: RenderedSha256("c".repeat(64)),
         startup_placement: StartupPlacement::System,
         integer: 0,
-        context_rendering: ContextRendering::Markdown(MarkdownSegment {
+        context_rendering: ContextRendering::MarkdownSegment(MarkdownSegment {
             rendered_description_option: Some(RenderedDescription("Fixture.\n".into())),
             segment_byte_length: SegmentByteLength(27),
             segment_sha256: SegmentSha256("d".repeat(64)),
@@ -204,10 +204,8 @@ fn outputs() -> Vec<Output> {
             description_payload_sha256: DescriptionPayloadSha256("1".repeat(64)),
             context_payload_sha256: ContextPayloadSha256("2".repeat(64)),
         }),
-        Output::Rejected(Refusal::RegistryUnavailable(
-            RegistryFailure::RolesUndeclared,
-        )),
-        Output::Rejected(Refusal::InvalidRequest(RequestFault::InvalidSelector(
+        Output::Rejected(Refusal::RegistryFailure(RegistryFailure::RolesUndeclared)),
+        Output::Rejected(Refusal::RequestFault(RequestFault::InvalidSelector(
             ModuleSelector("vision:example".into()),
         ))),
         Output::Rejected(Refusal::UnknownModule(reference(exact_identity()))),
@@ -229,10 +227,10 @@ fn outputs() -> Vec<Output> {
             },
             model_name: ModelName("Sonnet".into()),
         })),
-        Output::Rejected(Refusal::RecordMissing(RecordFailure::RootUnavailable)),
-        Output::Rejected(Refusal::SourceIntegrity(IntegrityFailure::SelectorOmitted(
-            ModuleSelector("intent:example:1".into()),
-        ))),
+        Output::Rejected(Refusal::RecordFailure(RecordFailure::RootUnavailable)),
+        Output::Rejected(Refusal::IntegrityFailure(
+            IntegrityFailure::SelectorOmitted(ModuleSelector("intent:example:1".into())),
+        )),
     ]
 }
 
@@ -285,19 +283,19 @@ fn source_refusals_retain_the_operands_reported_by_the_registry() {
         revision: Revision(5),
     }));
     let admission = [bad_version, bad_file].into_iter().map(|source_fault| {
-        Refusal::RegistryUnavailable(RegistryFailure::Unreadable(SourceFailure::InvalidSource(
-            InvalidSource_Data {
+        Refusal::RegistryFailure(RegistryFailure::SourceFailure(
+            SourceFailure::InvalidSource(InvalidSource_Data {
                 source_path: SourcePath("modules.datom".into()),
                 source_fault,
-            },
-        )))
+            }),
+        ))
     });
-    let bad_visibility = ModuleFault::Frontmatter(FrontmatterFault::InvalidVisibility(
+    let bad_visibility = ModuleFault::FrontmatterFault(FrontmatterFault::InvalidVisibility(
         VisibilityValue("either".into()),
     ));
     let bad_name = ModuleFault::NameMismatch(SourceRelativePath("vision/other/2.3.5.md".into()));
     let held = [bad_name, bad_visibility].into_iter().map(|module_fault| {
-        Refusal::SourceIntegrity(IntegrityFailure::HeldModule(HeldModule_Data {
+        Refusal::IntegrityFailure(IntegrityFailure::HeldModule(HeldModule_Data {
             module_identity: exact_identity(),
             module_fault,
         }))
@@ -319,11 +317,11 @@ fn an_unobserved_refresh_keeps_the_library_value_whole() {
 
     for unobserved in [
         Unobserved::Unsubmitted,
-        Unobserved::Rejected(Rejection::Unadmitted),
-        Unobserved::Rejected(Rejection::Undecodable),
+        Unobserved::Rejection(Rejection::Unadmitted),
+        Unobserved::Rejection(Rejection::Undecodable),
         Unobserved::Unanswered,
     ] {
-        let output = Output::Rejected(Refusal::RegistryUnavailable(RegistryFailure::Unreadable(
+        let output = Output::Rejected(Refusal::RegistryFailure(RegistryFailure::SourceFailure(
             SourceFailure::InvalidSource(InvalidSource_Data {
                 source_path: SourcePath("/refresh".into()),
                 source_fault: SourceFault::RefreshUnobserved(unobserved),
