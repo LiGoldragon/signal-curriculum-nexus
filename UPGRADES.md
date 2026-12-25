@@ -1,5 +1,12 @@
 # Upgrades
 
+## 0.17.0 — the contract of 0.15.2 on Signal 16
+
+The Ethos is 0.15.2's, to the letter: every frame but the greeting is the
+same. The generated `DIGEST` is the greeting of `Input`, and `ETHOS` stays, so
+that a client on Signal 16 can greet a Curriculum on Signal 13 with
+`Handshake::of_source(ETHOS)`, as Flow does.
+
 ## 0.15.1 — dependency revision
 
 The public contract takes `Unobserved` from nexus `aaf1949` and the

@@ -3,11 +3,11 @@ use crate::{ModuleIdentity, ModuleKind, Number, RenderedDescription, SourceRelat
 
 pub const SEGMENT_SEPARATOR: &str = "\n\n";
 
-/// The concrete identity in the spelling of its admitted source name.
+/// The concrete identity in the spelling of its admitted source basename.
 pub struct AuthoredModuleName<'a> {
     kind: &'static str,
     subject: &'a str,
-    version_spelling: &'a str,
+    basename: &'a str,
     number: &'a Number,
 }
 
@@ -24,8 +24,7 @@ impl<'a> AuthoredModuleName<'a> {
         {
             return None;
         }
-        let file_name = path.rsplit('/').next()?;
-        let stem = file_name.strip_suffix(".md")?;
+        let basename = path.rsplit('/').next()?.strip_suffix(".md")?;
         let subject = identity.module_subject.0.as_str();
         if subject.is_empty()
             || !subject
@@ -45,6 +44,11 @@ impl<'a> AuthoredModuleName<'a> {
         {
             return None;
         }
+        let point = basename == format!("{version}.{subversion}.{revision}");
+        let legacy = *subversion == 0 && *revision == 0 && basename == version.to_string();
+        if !point && !legacy {
+            return None;
+        }
         let kind = match identity.module_kind {
             ModuleKind::Spirit => "Spirit",
             ModuleKind::Intent => "Intent",
@@ -58,28 +62,10 @@ impl<'a> AuthoredModuleName<'a> {
             ModuleKind::State => "State",
             ModuleKind::Rationale => "Rationale",
         };
-        let point = format!("{version}.{subversion}.{revision}");
-        let version_spelling = if let Some((file_kind, rest)) = stem.split_once(':') {
-            let (file_subject, file_version) = rest.split_once(':')?;
-            if path.as_str() != file_name
-                || file_kind != kind.to_ascii_lowercase()
-                || file_subject != subject
-                || file_version != point
-            {
-                return None;
-            }
-            file_version
-        } else {
-            let legacy = *subversion == 0 && *revision == 0 && stem == version.to_string();
-            if stem != point && !legacy {
-                return None;
-            }
-            stem
-        };
         Some(Self {
             kind,
             subject,
-            version_spelling,
+            basename,
             number: &identity.number,
         })
     }
@@ -89,7 +75,7 @@ impl<'a> AuthoredModuleName<'a> {
             "{}:{}:{}",
             self.kind.to_ascii_lowercase(),
             self.subject,
-            self.version_spelling
+            self.basename
         )
     }
 
