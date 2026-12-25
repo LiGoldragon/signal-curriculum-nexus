@@ -1,5 +1,15 @@
 # Upgrades
 
+## 0.18.0 — the active wire for Flow next on the new Ethos
+
+This branch is a compatibility prerequisite, not an upgrade of serving
+Curriculum. The authored file equals the one the running Curriculum speaks.
+Keep its public `ETHOS`: Flow next greets that socket with the old source
+greeting. Signal 20, Nexus 0.21, Datom Codec 0.43 and the Translator train
+are repinned together. The composed generated digest moves with Nexus; it
+is used in the new Flow-facing contract and is not the existing Curriculum
+socket greeting. No store change or turnover shape is included.
+
 ## 0.17.0 — the contract of 0.15.2 on Signal 16
 
 The Ethos is 0.15.2's, to the letter: every frame but the greeting is the

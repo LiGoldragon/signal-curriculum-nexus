@@ -1,6 +1,6 @@
 //! The input greets with the digest emitted for this contract.
 
-use signal::Contracted;
+use signal::Greeting;
 use signal_curriculum_nexus::{DIGEST, ETHOS, Input};
 
 #[test]

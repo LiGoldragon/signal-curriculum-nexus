@@ -319,8 +319,8 @@ fn an_unobserved_refresh_keeps_the_library_value_whole() {
 
     for unobserved in [
         Unobserved::Unsubmitted,
-        Unobserved::Rejected(Rejection::Unadmitted),
-        Unobserved::Rejected(Rejection::Undecodable),
+        Unobserved::Rejection(Rejection::Unadmitted),
+        Unobserved::Rejection(Rejection::Undecodable),
         Unobserved::Unanswered,
     ] {
         let output = Output::Rejected(Refusal::RegistryUnavailable(RegistryFailure::Unreadable(
