@@ -1193,7 +1193,7 @@ pub struct MisnamedFile_Data {
 pub enum SourceFault {
     Unreadable(Diagnostic),
     RefreshFailed,
-    RefreshUnstartable(Diagnostic),
+    RefreshUnstartable(translator_contract::Unstarted),
     RefreshUnobserved(nexus::Unobserved),
     DetachedHead,
     UnbornBranch,
@@ -1477,8 +1477,8 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(3308133947141565943i64),
-    &[::nexus::DIGEST],
+    ::signal::ContractDigest(-2146696118004361923i64),
+    &[::nexus::DIGEST, ::translator_contract::DIGEST],
 );
 #[rustfmt::skip]
 impl ::signal::Contracted for Input {

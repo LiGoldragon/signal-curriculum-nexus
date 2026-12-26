@@ -1270,7 +1270,6 @@ rec {
           {
             name = "translator-contract";
             packageId = "translator-contract";
-            optional = true;
             usesDefaultFeatures = false;
           }
         ];
@@ -1281,8 +1280,8 @@ rec {
           }
         ];
         features = {
-          "datom" = [ "dep:datom-codec" "dep:protos" "signal/datom" "nexus/datom" ];
-          "translating" = [ "dep:translator-contract" "dep:shared-translator" ];
+          "datom" = [ "dep:datom-codec" "dep:protos" "signal/datom" "nexus/datom" "translator-contract/datom" ];
+          "translating" = [ "dep:shared-translator" ];
         };
         resolvedDefaultFeatures = [ "datom" "default" "translating" ];
       };
@@ -1551,9 +1550,19 @@ rec {
         libName = "translator_contract";
         dependencies = [
           {
+            name = "datom-codec";
+            packageId = "datom-codec";
+            optional = true;
+          }
+          {
             name = "nexus";
             packageId = "nexus";
             usesDefaultFeatures = false;
+          }
+          {
+            name = "protos";
+            packageId = "protos";
+            optional = true;
           }
           {
             name = "rkyv";
@@ -1571,6 +1580,7 @@ rec {
           "datom" = [ "dep:datom-codec" "dep:protos" ];
           "process" = [ "dep:nix" "dep:rustix" ];
         };
+        resolvedDefaultFeatures = [ "datom" ];
       };
       "unicode-ident" = rec {
         crateName = "unicode-ident";

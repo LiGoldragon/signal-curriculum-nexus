@@ -22,7 +22,8 @@
 ; its digest, ordinal and provenance, the prelude inside the first part, and
 ; each declared selector mapped to its part; it travels on this same frame.
 Signal
-[ :nexus:[ Unobserved ] ]
+[ :nexus:[ Unobserved ]
+  :translator_contract:[ Unstarted ] ]
 [ Modules
   ModulesVerbose
   ResolveSkills.⟦ ModuleReference ⟧
@@ -118,7 +119,7 @@ Signal
   VisibilityValue.String
   RegistryFailure.[ RoleFault SourceFailure RolesUndeclared ]
   SourceFailure.[ InvalidSource.{ SourcePath SourceFault } DuplicateModule.ModuleIdentity UnheldDependency.{ ModuleIdentity ModuleSelector } DependencyCycle.ModuleIdentity ]
-  SourceFault.[ Unreadable.Diagnostic RefreshFailed RefreshUnstartable.Diagnostic RefreshUnobserved.Unobserved DetachedHead UnbornBranch InvalidRevision OverlappingRoots DeclarationsNotFile DeclarationsUnparsable.Diagnostic DeclarationsUnsupported NegativeVersion.ReferenceVersion SharedSourceFile.{ ModuleSelector ModuleSelector } MisnamedFile.{ ModuleSelector ModuleFile } ModuleFault ]
+  SourceFault.[ Unreadable.Diagnostic RefreshFailed RefreshUnstartable.Unstarted RefreshUnobserved.Unobserved DetachedHead UnbornBranch InvalidRevision OverlappingRoots DeclarationsNotFile DeclarationsUnparsable.Diagnostic DeclarationsUnsupported NegativeVersion.ReferenceVersion SharedSourceFile.{ ModuleSelector ModuleSelector } MisnamedFile.{ ModuleSelector ModuleFile } ModuleFault ]
   IntegrityFailure.[ HeldModule.{ ModuleIdentity ModuleFault } SourceFailure TooManyModules SelectorOmitted.ModuleSelector ]
   ModuleFault.[ Unreadable.Diagnostic SourceChanged OutsideRoots FrontmatterFault DescriptionFault TemplateFault NameMismatch.SourceRelativePath InvalidMarkdownDescription SegmentTooLarge ]
   FrontmatterFault.[ Unterminated EmptyBody DuplicateVisibility InvalidVisibility.VisibilityValue UnsupportedContinuation UnsupportedSyntax DuplicateKey UnsupportedKey.FrontmatterKey OrphanContinuation DuplicateDescription DependenciesNotList InvalidDependency ]

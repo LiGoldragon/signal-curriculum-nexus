@@ -458,7 +458,9 @@ name = "translator-contract"
 version = "0.9.0"
 source = "git+https://github.com/LiGoldragon/translator?rev=b12f2e732ad79e92bcd8b08c7f794869d2b6557d#b12f2e732ad79e92bcd8b08c7f794869d2b6557d"
 dependencies = [
+ "datom-codec",
  "nexus",
+ "protos",
  "rkyv",
  "signal",
 ]

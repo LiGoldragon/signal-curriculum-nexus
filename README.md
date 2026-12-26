@@ -41,7 +41,7 @@ dependency order, while placement ordinals follow each payload.
 
 ### Refusals
 
-`RegistryFailure` is `InvalidRoles`, `Unreadable` or `RolesUndeclared`:
+`RegistryFailure` is `RoleFault`, `SourceFailure` or `RolesUndeclared`:
 `RolesUndeclared` answers `ComposeRole` when no roles file is set. `Setting`
 is gone: the meta contract names the settings.
 
