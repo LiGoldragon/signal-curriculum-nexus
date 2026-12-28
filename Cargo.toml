@@ -1,6 +1,6 @@
 [package]
 name = "signal-curriculum-nexus"
-version = "0.22.0"
+version = "0.23.0"
 edition = "2024"
 rust-version = "1.89"
 license = "MIT OR Apache-2.0"
@@ -25,18 +25,18 @@ rkyv = { version = "0.8", default-features = false, features = ["std", "bytechec
 translator-contract = { git = "https://github.com/LiGoldragon/translator", rev = "b12f2e732ad79e92bcd8b08c7f794869d2b6557d", default-features = false }
 shared-translator = { package = "translator", git = "https://github.com/LiGoldragon/translator", rev = "a14353a7a592263e852d9ad4f0af588da82e9b62", default-features = false, optional = true }
 
-# ethos/signal.ethos is generated into src/generated/signal.rs by ethos-zero;
+# logos/signal.logos is generated into src/generated/signal.rs by logos-zero;
 # the build script fails when the committed Rust differs from fresh
-# generation. The rev string is the one Flow writes, so one ethos-zero source
+# generation. The rev string is the one Flow writes, so one logos-zero source
 # stands in every graph that holds both.
 [build-dependencies]
-ethos-zero = { git = "https://github.com/LiGoldragon/ethos-zero", rev = "75fa8a10689914efbead641e12c85e787e719a79" }
+logos-zero = { git = "https://github.com/LiGoldragon/logos-zero", rev = "750804a0b434367d558c5fd5ab0a198effc6ccd2" }
 
 [lints.rust]
 unsafe_code = "forbid"
 unused = { level = "warn", priority = -1 }
 dead_code = "warn"
 
-# The generated contract is committed byte for byte from its ethos source.
+# The generated contract is committed byte for byte from its logos source.
 [lints.clippy]
 large_enum_variant = "allow"

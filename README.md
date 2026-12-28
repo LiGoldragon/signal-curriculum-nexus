@@ -3,16 +3,16 @@
 The Curriculum Nexus's wire contract: what Flow, the `curriculum` CLI and
 `curriculum-deploy` ask the Curriculum Nexus, and what it answers.
 
-`ethos/signal.ethos` is a Signal root. ethos-zero generates
+`logos/signal.logos` is a Signal root. logos-zero generates
 `src/generated/signal.rs` from it: `Input` and `Output`, the types they
 carry, the `Answering` capabilities a Nexus implements, one per input, and
 `impl Answerable for Input`, the dispatch a Nexus calls as
 `input.answer(&nexus)`. `build.rs` regenerates the file at every build and
 fails when the committed Rust differs.
 
-A connection greets with the digest of `ethos/signal.ethos`: the crate
+A connection greets with the digest of `logos/signal.logos`: the crate
 implements `signal::Contracted` on `Input` with that source as its
-`CONTRACT_SOURCE`, and `ETHOS` holds it. The n-th output answers the n-th
+`CONTRACT_SOURCE`, and `LOGOS` holds it. The n-th output answers the n-th
 input; any input may instead be answered with `Rejected`, which carries a typed
 `Refusal`. A frame that does not restore itself is answered by the serving
 Nexus before it reaches Curriculum, so `Refusal` has no case for it.

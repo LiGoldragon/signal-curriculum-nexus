@@ -170,6 +170,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
 
 [[package]]
+name = "logos-zero"
+version = "55.0.0"
+source = "git+https://github.com/LiGoldragon/logos-zero?rev=750804a0b434367d558c5fd5ab0a198effc6ccd2#750804a0b434367d558c5fd5ab0a198effc6ccd2"
+dependencies = [
+ "datom-codec",
+ "fnv",
+ "prettyplease",
+ "proc-macro2",
+ "protos",
+ "quote",
+ "rkyv",
+ "syn 3.0.5",
+]
+
+[[package]]
 name = "munge"
 version = "0.4.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -353,10 +368,10 @@ dependencies = [
 
 [[package]]
 name = "signal-curriculum-nexus"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "datom-codec",
- "ethos-zero",
+ "logos-zero",
  "nexus",
  "protos",
  "rkyv",

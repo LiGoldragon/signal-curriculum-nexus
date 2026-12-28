@@ -1,6 +1,6 @@
 //! The Curriculum Nexus's wire contract: its Input and Output, the types
 //! they carry, and the Answering capabilities a Nexus implements to answer
-//! an Input, all generated from `ethos/signal.ethos`.
+//! an Input, all generated from `logos/signal.logos`.
 
 pub mod generated;
 pub use generated::signal::*;
@@ -8,7 +8,7 @@ pub use generated::signal::*;
 pub mod markdown;
 
 /// The authored text of the Curriculum ordinary contract.
-pub const ETHOS: &str = include_str!("../ethos/signal.ethos");
+pub const LOGOS: &str = include_str!("../logos/signal.logos");
 
 /// The translator carries each call to the Nexus as it was read: the
 /// Nexus's socket keeps nobody out, so the caller goes no further.
