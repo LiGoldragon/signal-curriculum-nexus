@@ -1,5 +1,10 @@
 # Upgrades
 
+## 0.23.1 — a test names a module that is
+
+The archive test names `vision:logos:0`, which was `vision:ethos:0`. Nothing
+else changes. Nothing to do but repin.
+
 ## 0.23.0 — the language Ethos is named Logos
 
 The language Ethos is named Logos. The generation is checked with Logos

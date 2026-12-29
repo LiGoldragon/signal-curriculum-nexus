@@ -111,7 +111,7 @@ fn inputs() -> Vec<Input> {
         }]),
         Input::ResolveSources(vec![
             reference(identity("intent:design:0")),
-            reference(identity("vision:ethos:0")),
+            reference(identity("vision:logos:0")),
             reference(identity("notion:harness-nexus:0")),
             reference(identity("state:hosts:0")),
             reference(exact_identity()),
