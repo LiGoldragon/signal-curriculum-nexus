@@ -375,6 +375,7 @@ pub enum Target {
     Codex,
     Pi,
     OpenCode,
+    Hermes,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -1477,7 +1478,7 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-2146696118004361923i64),
+    ::signal::ContractDigest(693625085815295915i64),
     &[::nexus::DIGEST, ::translator_contract::DIGEST],
 );
 #[rustfmt::skip]

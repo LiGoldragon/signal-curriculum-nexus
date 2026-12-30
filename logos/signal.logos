@@ -65,7 +65,7 @@ Signal
   SegmentSha256.String
   MarkdownSegment.{ Option<RenderedDescription> SegmentByteLength SegmentSha256 }
   ContextRendering.[ SeparateDescription MarkdownSegment ]
-  Target.[ Claude Codex Pi OpenCode ]
+  Target.[ Claude Codex Pi OpenCode Hermes ]
   ; Flow supplies the admitted faculty's role and domain words.
   FacultyRole.String
   FacultyDomain.String

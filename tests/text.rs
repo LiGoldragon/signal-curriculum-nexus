@@ -7,7 +7,7 @@ use protos::{Protosizable, ReaderBudget, Textualizable};
 use signal_curriculum_nexus::{
     DescriptionText, Input, Module, ModuleDescription, ModuleFile, ModuleIdentity, ModuleKind,
     ModuleReference, ModuleSubject, Number, Output, ReferenceVersion, Revision, RoleName,
-    RoleSelection, Subversion, SubversionPrefix, Surface, Version,
+    RoleSelection, Subversion, SubversionPrefix, Surface, Target, Version,
 };
 
 fn identity() -> ModuleIdentity {
@@ -366,4 +366,27 @@ fn a_packet_its_table_cannot_place_is_refused_in_text() {
             reply
         );
     }
+}
+
+#[test]
+fn hermes_is_the_target_of_a_matched_startup() {
+    let written = "ComposeMatchedStartup.{ { Code Curriculum } Hermes [] [] }";
+    let input = Potential::<Input>::from(written)
+        .actualize(&mut budget())
+        .expect("a matched startup for Hermes");
+    let Input::ComposeMatchedStartup(selection) = &input else {
+        panic!("a matched startup");
+    };
+    assert_eq!(selection.target, Target::Hermes);
+    let archived = rkyv::to_bytes::<rkyv::rancor::Error>(&input).unwrap();
+    assert_eq!(
+        rkyv::from_bytes::<Input, rkyv::rancor::Error>(&archived).unwrap(),
+        input
+    );
+    assert_eq!(
+        Potential::<Input>::from(input.datomize(vec![]).protosize().textualize())
+            .actualize(&mut budget())
+            .unwrap(),
+        input
+    );
 }
