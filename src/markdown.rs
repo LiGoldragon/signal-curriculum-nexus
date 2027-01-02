@@ -57,6 +57,7 @@ impl<'a> AuthoredModuleName<'a> {
             ModuleKind::Notion => "Notion",
             ModuleKind::State => "State",
             ModuleKind::Rationale => "Rationale",
+            ModuleKind::Skill => "Skill",
         };
         let point = format!("{version}.{subversion}.{revision}");
         let version_spelling = if let Some((file_kind, rest)) = stem.split_once(':') {
